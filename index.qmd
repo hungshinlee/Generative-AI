@@ -1,0 +1,39 @@
+---
+title: "生成式 AI：生成模型的原理與實作"
+subtitle: "**Generative AI: Principles and Practice of Generative Modeling**"
+toc: false
+---
+
+::: {.lead}
+The course is built around one question: **why is a modern robot policy — or a world model — a generative model, which failure does each of its parts fix, and how long does one sample take?**
+:::
+
+| | |
+|:-------------|:-----------------------------------------------------|
+| **Lecturer** | [Hung-Shin Lee (李鴻欣)](https://web.ntnu.edu.tw/~hslee/), Assistant Professor at [NTNU](https://www.ntnu.edu.tw/) |
+| **Semester** | Spring 2027 (115 學年度第 2 學期) |
+| **Audience** | Master's / PhD students |
+| **Format** | 14 weeks × 3 hours of lectures, plus an optional hands-on exercise each week (bonus credit) |
+| **Language** | Lectures in Mandarin, slides in English |
+| **Assessment** | Midterm report (40%), final paper (60%) — see the [Syllabus](syllabus.qmd) |
+
+::: {.callout-note}
+## The site is being built
+Week pages open one at a time, once each week's English version is ready. Until then the course map and the schedule below list every week by title, without a link.
+:::
+
+## Three Threads Through the Course
+
+Every week comes back to these three questions. They are the coordinate system of the course.
+
+| Thread | Question |
+|:-----------|:--------------------------------------------|
+| **Representation** | What is being generated, and what space does it live in — pixels, a latent, discrete tokens, an action chunk, a stretch of sound, a trajectory, a scene? Who chose that space (a tokenizer, a VAE, a normalization), and what does the choice cost downstream? |
+| **Path** | How does the model get from simple noise to data — in one step (a VAE or GAN decoder), one dimension after another (autoregression), or by removing a little noise at a time (diffusion, flow)? How many steps, how expensive is each one, and can some be skipped? |
+| **Conditioning** | What does the model listen to — images, language, the robot's own joint readings, a goal, a text to speak and a voice to imitate — and how hard (guidance)? And who decides whether a sample is good: does it look right (fidelity), or does it get the job done (task success)? |
+
+{{< include _includes/coursemap.md >}}
+
+## Weekly Schedule
+
+{{< include _includes/week-index.md >}}

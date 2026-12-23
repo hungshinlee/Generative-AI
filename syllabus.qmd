@@ -1,0 +1,60 @@
+---
+title: "Syllabus"
+subtitle: "Course setup, structure, and the generation budget"
+---
+
+## Course Setup
+
+| Item | Setting |
+|:------------|:--------------------------------------|
+| Course | 生成式 AI：生成模型的原理與實作 · Generative AI: Principles and Practice of Generative Modeling |
+| Lecturer | [Hung-Shin Lee (李鴻欣)](https://web.ntnu.edu.tw/~hslee/), Assistant Professor at [NTNU](https://www.ntnu.edu.tw/) |
+| Semester | Spring 2027 (115 學年度第 2 學期) |
+| Audience | Master's / PhD students |
+| Prerequisites | None required; linear algebra, probability and Python are soft expectations |
+| Format | 14 weeks × 3 hours of lectures; every week also has an optional hands-on exercise |
+| Language | Lectures in Mandarin, slides in English |
+| Demos | Run live in class on the lecturer's machine |
+| Hands-on exercises | Optional, in three platform layers (see [Resources](resources.qmd)); they count as **bonus credit** — how much is still to be announced |
+| Project hardware | Planned around a single 16 GB CUDA GPU that you provide yourself — a planning baseline, not a cap. The [memory table](resources.qmd#platforms-and-toolchain) shows which policies can be trained on it; the simulated version of the project needs only a laptop |
+| Assessment | Midterm report (40%), final paper (60%) |
+| Depth | Graduate — derivations, the literature behind each idea, open problems |
+
+## What the Course Is About
+
+The principles of generative modeling — latent variables and likelihood, autoregression, diffusion, flow matching, guidance, few-step sampling, tokenizers, latent diffusion — are general. A robot gives them consequences: its samples are not there to be looked at, they are **executed**. A wrong sample hits something; a slow one arrives too late. So each family of models is taught together with the place where a robot uses it. It is first built on two-dimensional toy data, where you can see the distribution and the path, and it is always compared with a well-tuned simple baseline.
+
+Sound is the second place where a sample is used the moment it is made: once playback starts, it cannot stop and wait. Two weeks (W10 and W11, marked ♪ on the course map) apply the same principles to speech. Text generation is not taught here; it is the subject of [Natural Language Processing and Large Language Models](https://hungshinlee.github.io/NLP-LLM/).
+
+::: {.callout-note}
+## This course and Predictive AI
+[Predictive AI](https://hungshinlee.github.io/Predictive-AI/) runs in the same semester and shares the simulated robot and the public data. The two courses are independent: neither is a prerequisite for the other, and you can take just one. Here the question is how to **draw a good sample** from a conditional distribution — an action sequence, a sound, a video. There it is how to **summarize a predictive distribution** — a point, an interval, a probability — and whether that summary can be trusted.
+:::
+
+## Course Structure
+
+| Part | Weeks | Content |
+|:---------------------|:--------|:-----------------------------------|
+| **Part I — Foundations of Generative Modeling** | W1–W5 | Why averaging fails, and the anatomy of a generation problem; latent variables and the VAE, up to ACT; autoregression and tokenization; diffusion and the score; SDEs, ODEs and flow matching |
+| **Part II — Generative Policies** | W6–W9 | Conditioning and guidance; Diffusion Policy and action chunking; few-step sampling and real-time chunking; vision-language-action models, from architecture to fine-tuning |
+| **Part III — Sound, Video, Worlds, and Evaluation** | W10–W14 | Neural codecs and speech synthesis; streaming and full-duplex dialogue; image and video generation; world models as simulators and data engines; evaluation, safety and open problems |
+
+W4 and W5 are the hinges: every model from W6 to W13 is diffusion, flow matching or autoregression plus a condition.
+
+## Five Questions for Reading a Generative-Model Paper
+
+Handed out in week 1 and used every week after.
+
+1. **Was it compared with a well-tuned simple baseline?** For robots, that is a tuned regression policy (MSE or L1) with action chunking; for images, the previous generation at the same compute.
+2. **Does the improvement come from the generative model, or from something else?** Action chunking, more data, a better encoder, normalization and longer training have all been credited to "diffusion".
+3. **How many network calls and how much wall-clock time, on which hardware?** Were the methods compared at the same latency budget? Latencies in papers are almost always measured on CUDA GPUs.
+4. **Does the evaluation measure "looks right" or "gets it done"?** Over how many trials, with how wide a confidence interval, and in scenes the model had already seen?
+5. **Are the samples new, or memorized?** For a policy, memorizing means it can only replay its demonstrations.
+
+## Term Projects
+
+The midterm report and the final paper follow one default shape: **teach your robot one thing.** Pick one task — in simulation is enough — and go all the way: a regression baseline → a generative policy → measure the generation time $T_{\text{gen}}$ and the success rate, with its confidence interval → change one design choice (chunk length, number of sampling steps, conditioning, amount of data) and explain what happened.
+
+Detailed requirements and templates are not out yet.
+
+{{< include _includes/budget.md >}}

@@ -52,9 +52,9 @@ SPECIAL_BANNER = ("<!-- 此檔由 scripts/build_weeks.py 自動產生，請勿�
 # 只有 YAML 的 subtitle 留中文週次標題當對照。每週內文的英文版寫在大綱的
 # <!-- en --> 區塊裡（見 visibility.py）；沒寫的週次會退回中文。
 PART_OF = {}
-PARTS = [("Part I — Foundations of Generative Modeling", range(1, 6)),
-         ("Part II — Generative Policies", range(6, 10)),
-         ("Part III — Sound, Video, Worlds, and Evaluation", range(10, 15))]
+PARTS = [("Part I — Foundations of Generative Modeling", range(1, 8)),
+         ("Part II — Generative Policies", range(8, 13)),
+         ("Part III — Sound, Video, Worlds, and Evaluation", range(13, 17))]
 for _name, _rng in PARTS:
     for w in _rng:
         PART_OF[w] = _name
@@ -65,16 +65,17 @@ for _name, _rng in PARTS:
 # 地圖上的短標籤。週次的完整英文標題太長，地圖需要另一組壓縮過的字。
 # **改動週次主題時這裡要一起改**，少一週腳本會 sys.exit。
 SHORT = {
-    1:  "The failure of averaging",       2:  "VAE &amp; ACT",
-    3:  "Tokens &amp; autoregression",    4:  "Diffusion &amp; the score",
-    5:  "Flow matching",                  6:  "Conditioning &amp; guidance",
-    7:  "Diffusion Policy",               8:  "Real-time generation",
-    9:  "Vision-language-action models",  10: "Codecs &amp; speech synthesis",
-    11: "Streaming &amp; full duplex",    12: "Image &amp; video generation",
-    13: "World models",                   14: "Evaluation &amp; safety",
+    1:  "The failure of averaging",       2:  "Platform lab",
+    3:  "VAE &amp; ACT",                  4:  "Tokens &amp; autoregression",
+    5:  "Diffusion &amp; the score",      6:  "Samplers &amp; DDIM",
+    7:  "Flow matching",                  8:  "Conditioning &amp; guidance",
+    9:  "Diffusion Policy",               10: "Real-time generation",
+    11: "VLA I: architecture",            12: "VLA II: on a low-cost arm",
+    13: "Streaming &amp; full duplex",    14: "Image &amp; video generation",
+    15: "World models",                   16: "Evaluation &amp; safety",
 }
-HINGE = (4, 5)      # 全課樞紐：W6–W13 的每一個模型都是 diffusion、flow matching 或 autoregressive 加上條件
-SOUND = (10, 11)    # 兩個語音週（2026-12-19 起）：地圖上加 .cm-sound 的記號
+HINGE = (5, 6, 7)   # 全課樞紐（大綱 v1.2，2026-12-26；v1.1 是 W4、W5）：W8–W15 的每一個模型都是 diffusion、flow matching 或 autoregressive 加上條件
+SOUND = (13,)       # 語音週只有 W13（大綱 v1.2，2026-12-26；v1.1 是 W10、W11 兩週）：地圖上加 .cm-sound 的記號
 
 # 開放的週次。**與兩門舊課不同：未開放的週次不產生 weeks/wNN.qmd。**
 # 舊課的做法是每週都產生、只靠 _quarto.yml 不 render——但 .qmd 原始檔仍在公開 repo、
@@ -410,8 +411,8 @@ def main():
             week_heads.append((i, int(m.group(1)), m.group(2).strip(),
                                me.group(1).strip()))
 
-    if len(week_heads) != 14:
-        sys.exit("預期 14 個週次標題，實際找到 %d 個" % len(week_heads))
+    if len(week_heads) != 16:
+        sys.exit("預期 16 個週次標題，實際找到 %d 個" % len(week_heads))
 
     written = []
     # 分隔列的破折號長度決定欄寬比例（Topic 欄放雙語標題，需要最多空間）。
@@ -522,9 +523,10 @@ def main():
                 h.append('<div class="%s cm-soon">%s</div>' % (cls, inner))
         h.append('</div>')
     h.append('</div>')
-    h.append('<p class="cm-note"><strong>W4 and W5 are the hinges.</strong> Every model '
-             'from W6 to W13 is diffusion, flow matching or autoregression plus a condition. '
-             'Weeks marked ♪ apply the same principles to sound.</p>')
+    h.append('<p class="cm-note"><strong>W5 to W7 are the hinge.</strong> Every model '
+             'from W8 to W15 is diffusion, flow matching or autoregression plus a condition. '
+             'W2 is a hands-on lab. The week marked ♪ applies the same principles to sound; '
+             'four short speech examples sit in W1, W4, W7 and W8.</p>')
     h.append('</div>')
     written.append(write(os.path.join(INC_DIR, "coursemap.md"),
                          BANNER + "\n\n" + "\n".join(h) + "\n"))
@@ -588,7 +590,7 @@ def main():
     written.append(write(os.path.join(ROOT, "slides.qmd"), "\n".join([
         "---",
         'title: "Slides"',
-        'subtitle: "English slides, Mandarin delivery — %d of 14 weeks ready"' % have,
+        'subtitle: "English slides, Mandarin delivery — %d of 16 weeks ready"' % have,
         "toc: false",
         "---",
         "",

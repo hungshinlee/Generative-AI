@@ -79,12 +79,13 @@ website:
       # - section: "Part I — Foundations of Generative Modeling"
       #   contents:
       #     - href: weeks/w01.qmd
-      # Part II — Generative Policies（W6–W9）
-      # Part III — Sound, Video, Worlds, and Evaluation（W10–W14）
+      # Part I 是 W1–W7（大綱 v1.2，2026-12-26 起 16 週）
+      # Part II — Generative Policies（W8–W12）
+      # Part III — Sound, Video, Worlds, and Evaluation（W13–W16）
       - href: resources.qmd
         text: Resources
   page-footer:
-    left: "生成式 AI · Generative AI: Principles and Practice of Generative Modeling · 14 weeks"
+    left: "生成式 AI · Generative AI: Principles and Practice of Generative Modeling · 16 weeks"
     right: "Built with [Quarto](https://quarto.org)"
 
 format:

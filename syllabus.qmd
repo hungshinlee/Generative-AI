@@ -12,7 +12,7 @@ subtitle: "Course setup, structure, and the generation budget"
 | Semester | Spring 2027 (115 學年度第 2 學期) |
 | Audience | Master's / PhD students |
 | Prerequisites | None required; linear algebra, probability and Python are soft expectations |
-| Format | 14 weeks × 3 hours of lectures; every week also has an optional hands-on exercise |
+| Format | 16 weeks × 3 hours: 15 lectures and one hands-on lab (W2); the other weeks also have an optional hands-on exercise |
 | Language | Lectures in Mandarin, slides in English |
 | Demos | Run live in class on the lecturer's machine |
 | Hands-on exercises | Optional, in three platform layers (see [Resources](resources.qmd)); they count as **bonus credit** — how much is still to be announced |
@@ -24,7 +24,7 @@ subtitle: "Course setup, structure, and the generation budget"
 
 The principles of generative modeling — latent variables and likelihood, autoregression, diffusion, flow matching, guidance, few-step sampling, tokenizers, latent diffusion — are general. A robot gives them consequences: its samples are not there to be looked at, they are **executed**. A wrong sample hits something; a slow one arrives too late. So each family of models is taught together with the place where a robot uses it. It is first built on two-dimensional toy data, where you can see the distribution and the path, and it is always compared with a well-tuned simple baseline.
 
-Sound is the second place where a sample is used the moment it is made: once playback starts, it cannot stop and wait. Two weeks (W10 and W11, marked ♪ on the course map) apply the same principles to speech. Text generation is not taught here; it is the subject of [Natural Language Processing and Large Language Models](https://hungshinlee.github.io/NLP-LLM/).
+Sound is the second place where a sample is used the moment it is made: once playback starts, it cannot stop and wait. One week (W13, marked ♪ on the course map) asks whether speech generation can keep up with playback, and four short speech examples (in W1, W4, W7 and W8) show the same models producing sound. Text generation is not taught here; it is the subject of [Natural Language Processing and Large Language Models](https://hungshinlee.github.io/NLP-LLM/).
 
 ::: {.callout-note}
 ## This course and Predictive AI
@@ -35,11 +35,11 @@ Sound is the second place where a sample is used the moment it is made: once pla
 
 | Part | Weeks | Content |
 |:---------------------|:--------|:-----------------------------------|
-| **Part I — Foundations of Generative Modeling** | W1–W5 | Why averaging fails, and the anatomy of a generation problem; latent variables and the VAE, up to ACT; autoregression and tokenization; diffusion and the score; SDEs, ODEs and flow matching |
-| **Part II — Generative Policies** | W6–W9 | Conditioning and guidance; Diffusion Policy and action chunking; few-step sampling and real-time chunking; vision-language-action models, from architecture to fine-tuning |
-| **Part III — Sound, Video, Worlds, and Evaluation** | W10–W14 | Neural codecs and speech synthesis; streaming and full-duplex dialogue; image and video generation; world models as simulators and data engines; evaluation, safety and open problems |
+| **Part I — Foundations of Generative Modeling** | W1–W7 | Why averaging fails, and the anatomy of a generation problem; a hands-on lab that records your first demonstrations in simulation; latent variables and the VAE, up to ACT; autoregression and tokenization; diffusion and the score; continuous time, a family of samplers and DDIM; flow matching and how it relates to diffusion |
+| **Part II — Generative Policies** | W8–W12 | Conditioning and guidance; Diffusion Policy and action chunking; few-step sampling and real-time chunking; vision-language-action models — architecture and pre-training, then putting one to work on a low-cost arm |
+| **Part III — Sound, Video, Worlds, and Evaluation** | W13–W16 | Streaming speech generation and full-duplex dialogue; image and video generation; world models as simulators and data engines; evaluation, safety and open problems |
 
-W4 and W5 are the hinges: every model from W6 to W13 is diffusion, flow matching or autoregression plus a condition.
+W5 to W7 are the hinge: every model from W8 to W15 is diffusion, flow matching or autoregression plus a condition.
 
 ## Five Questions for Reading a Generative-Model Paper
 

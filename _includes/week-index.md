@@ -12,9 +12,7 @@
 | **W8** | Conditioning and Guidance: Who the Model Listens To, and How Hard<br>[Conditioning 與 guidance：模型聽誰的、聽得多用力]{.wk-zh} | Generative Policies | — |
 | **W9** | Diffusion Policy and Action Chunking: Turning a Generative Model into a Controller<br>[Diffusion Policy 與 action chunking：把生成模型變成控制器]{.wk-zh} | Generative Policies | — |
 | **W10** | Real-Time Generation: Few-Step Sampling, Distillation, and Real-Time Chunking<br>[即時生成：少步數抽樣、distillation 與 real-time chunking]{.wk-zh} | Generative Policies | — |
-| **W11** | Vision-Language-Action Models I: From VLMs to Actions — Architecture and Pre-Training<br>[VLA I：從 VLM 到動作——架構與預訓練]{.wk-zh} | Generative Policies | — |
-| **W12** | Vision-Language-Action Models II: Making One Work on a Low-Cost Arm — Public Data, Training from Scratch vs. Fine-Tuning, and Post-Training<br>[VLA II：用在一支低成本手臂上——公開資料、從頭訓練對 fine-tune、後訓練]{.wk-zh} | Generative Policies | — |
-| **W13** | Speech: Keeping Up — Streaming Generation, Chunk Handoff, and Full-Duplex Dialogue<br>[語音：來不來得及——串流生成、chunk 交接與全雙工]{.wk-zh} | Sound, Video, Worlds, and Evaluation | — |
-| **W14** | Image and Video Generation: Latent Diffusion, DiT, and Video Tokenizers<br>[影像與影片生成：latent diffusion、DiT 與 video tokenizer]{.wk-zh} | Sound, Video, Worlds, and Evaluation | — |
-| **W15** | World Models as Generative Simulators and Data Engines: Controllable Video Generation and the Data It Makes<br>[World models 當生成式模擬器與資料引擎：可控的影片生成，與它生成的資料]{.wk-zh} | Sound, Video, Worlds, and Evaluation | — |
-| **W16** | Evaluation, Safety, and Open Problems: Who Decides Whether a Sample Is Good<br>[評估、安全與 open problems：樣本好不好，誰說了算]{.wk-zh} | Sound, Video, Worlds, and Evaluation | — |
+| **W11** | Vision-Language-Action Models: From VLMs to Actions, and Making One Work on a Low-Cost Arm<br>[VLA：從 VLM 到動作，到用在一支低成本手臂上]{.wk-zh} | Generative Policies | — |
+| **W12** | Speech: Keeping Up — Streaming Generation, Chunk Handoff, and Full-Duplex Dialogue<br>[語音：來不來得及——串流生成、chunk 交接與全雙工]{.wk-zh} | Sound, Video, Worlds, and Evaluation | — |
+| **W13** | Images, Video, and World Models: Latent Diffusion and Controllable Video Generation<br>[影像、影片與 world model：先壓縮再生成，再讓它聽動作]{.wk-zh} | Sound, Video, Worlds, and Evaluation | — |
+| **W14** | Evaluation, Safety, and Open Problems: Who Decides Whether a Sample Is Good<br>[評估、安全與 open problems：樣本好不好，誰說了算]{.wk-zh} | Sound, Video, Worlds, and Evaluation | — |

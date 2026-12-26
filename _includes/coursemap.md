@@ -20,16 +20,14 @@
 <div class="cm-wk cm-soon"><span class="cm-n">W8</span><span class="cm-t">Conditioning &amp; guidance</span></div>
 <div class="cm-wk cm-soon"><span class="cm-n">W9</span><span class="cm-t">Diffusion Policy</span></div>
 <div class="cm-wk cm-soon"><span class="cm-n">W10</span><span class="cm-t">Real-time generation</span></div>
-<div class="cm-wk cm-soon"><span class="cm-n">W11</span><span class="cm-t">VLA I: architecture</span></div>
-<div class="cm-wk cm-soon"><span class="cm-n">W12</span><span class="cm-t">VLA II: on a low-cost arm</span></div>
+<div class="cm-wk cm-soon"><span class="cm-n">W11</span><span class="cm-t">Vision-language-action</span></div>
 </div>
 <div class="cm-col">
 <div class="cm-part">Part III — Sound, Video, Worlds, and Evaluation</div>
-<div class="cm-wk cm-sound cm-soon"><span class="cm-n">W13</span><span class="cm-t">Streaming &amp; full duplex</span></div>
-<div class="cm-wk cm-soon"><span class="cm-n">W14</span><span class="cm-t">Image &amp; video generation</span></div>
-<div class="cm-wk cm-soon"><span class="cm-n">W15</span><span class="cm-t">World models</span></div>
-<div class="cm-wk cm-soon"><span class="cm-n">W16</span><span class="cm-t">Evaluation &amp; safety</span></div>
+<div class="cm-wk cm-sound cm-soon"><span class="cm-n">W12</span><span class="cm-t">Streaming &amp; full duplex</span></div>
+<div class="cm-wk cm-soon"><span class="cm-n">W13</span><span class="cm-t">Video &amp; world models</span></div>
+<div class="cm-wk cm-soon"><span class="cm-n">W14</span><span class="cm-t">Evaluation &amp; safety</span></div>
 </div>
 </div>
-<p class="cm-note"><strong>W5 to W7 are the hinge.</strong> Every model from W8 to W15 is diffusion, flow matching or autoregression plus a condition. W2 is a hands-on lab. The week marked ♪ applies the same principles to sound; four short speech examples sit in W1, W4, W7 and W8.</p>
+<p class="cm-note"><strong>W5 to W7 are the hinge.</strong> Every model from W8 to W13 is diffusion, flow matching or autoregression plus a condition. W2 is a hands-on lab. The week marked ♪ applies the same principles to sound; four short speech examples sit in W1, W4, W7 and W8.</p>
 </div>

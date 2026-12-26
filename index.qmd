@@ -13,9 +13,9 @@ The course is built around one question: **why is a modern robot policy — or a
 | **Lecturer** | [Hung-Shin Lee (李鴻欣)](https://web.ntnu.edu.tw/~hslee/), Assistant Professor at [NTNU](https://www.ntnu.edu.tw/) |
 | **Semester** | Spring 2027 (115 學年度第 2 學期) |
 | **Audience** | Master's / PhD students |
-| **Format** | 16 weeks × 3 hours: 15 lectures and one hands-on lab (W2), plus optional hands-on exercises (bonus credit) |
-| **Language** | Lectures in Mandarin, slides in English |
-| **Assessment** | Midterm report (40%), final paper (60%) — see the [Syllabus](syllabus.qmd) |
+| **Format** | 16 weeks × 3 hours: 15 lectures and one hands-on lab (W2), plus a lab project that runs through the term |
+| **Language** | Taught in English (English-medium instruction); slides and this site are in English |
+| **Assessment** | Midterm exam (20%), final exam (20%), lab milestones (60%) — see the [Syllabus](syllabus.qmd) |
 
 ::: {.callout-note}
 ## The site is being built

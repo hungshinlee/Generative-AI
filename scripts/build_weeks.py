@@ -263,14 +263,14 @@ def build_supplements():
     written.append(write(os.path.join(ROOT, "supplements.qmd"), "\n".join([
         "---",
         'title: "Supplements"',
-        'subtitle: "Guides for the midterm report, the final paper, and writing them up"',
+        'subtitle: "Guides that go with the lab project and the exams"',
         "toc: false",
         "---",
         "",
         SUP_BANNER,
         "",
-        "These guides back the two assessed deliverables — the midterm report (40%) "
-        "and the final paper (60%).",
+        "These guides go with the assessed work: the lab milestones (60%) and the "
+        "two exams (20% each).",
         "",
     ] + rows + [""])))
     return written
@@ -356,7 +356,7 @@ def build_special_topics(specials):
         "course map and they are not assessed.",
         "",
         "Each comes with **slides** and a **companion page**, both in English; the "
-        "lecture itself is in Mandarin, like the weekly ones. The topic title links to "
+        "lecture itself is in English, like the weekly ones. The topic title links to "
         "the companion page.",
         "",
     ] + (table if rows else ["*None yet.*"]) + [""])
@@ -590,13 +590,13 @@ def main():
     written.append(write(os.path.join(ROOT, "slides.qmd"), "\n".join([
         "---",
         'title: "Slides"',
-        'subtitle: "English slides, Mandarin delivery — %d of 16 weeks ready"' % have,
+        'subtitle: "Slides for the lectures — %d of 16 weeks ready"' % have,
         "toc: false",
         "---",
         "",
         BANNER,
         "",
-        "The slides are written in English to accompany the Mandarin lectures. "
+        "The slides are the ones used in the lectures, which are given in English. "
         "Each deck is a reveal.js page — open it in a browser, nothing to install.",
         "",
         "::: {.callout-tip}",

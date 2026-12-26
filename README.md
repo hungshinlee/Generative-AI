@@ -2,7 +2,7 @@
 
 **生成式 AI：生成模型的原理與實作**
 
-A graduate course (Master's / PhD): 16 weeks × 3 hours in Mandarin (15 lectures and one hands-on lab), with optional hands-on exercises; slides and the course site are in English. Assessment is a midterm report (40%) and a final paper (60%); the weekly exercises count as bonus credit.
+A graduate course (Master's / PhD), taught in English: 16 weeks × 3 hours (15 lectures and one hands-on lab), with a lab project that runs through the term; slides and the course site are in English. Assessment is a midterm exam (20%), a final exam (20%) and the milestones of the lab project (60%).
 
 **Course site:** <https://hungshinlee.github.io/Generative-AI/>
 

@@ -74,7 +74,7 @@ No single book covers Parts II and III; from W9 on, each week's references are m
 <!-- file: toolchain.md -->
 ## Platforms and Toolchain
 
-**Hands-on work is optional and counts as bonus credit.** W2 is a hands-on lab in class: everyone brings up the simulated arm, records a first set of demonstrations and trains a first baseline policy. Every other week has a short exercise in layers, and the lowest layer, **T0**, is always there: a laptop is enough for every week's exercise and for the term project.
+**Hands-on work is graded: the milestones of the lab project count for 60%.** W2 is a hands-on lab in class: everyone brings up the simulated arm, records a first set of demonstrations and trains a first baseline policy. Every other week has a short exercise in layers, and the lowest layer, **T0**, is always there: a laptop is enough for every week's exercise and for the lab project.
 
 From W2 on, the T0 exercises follow one **lab project** on the simulated arm: the same code grows from week to week. It is written against the slowest-moving layer of the toolchain — the core `mujoco` interface, NumPy, pandas and PyTorch — so that what you write keeps working. `lerobot`, `gym-pusht` and `gym-aloha` appear only in the lecturer's demos and in optional exercises with pinned versions. The notebooks will be published here as they are tested.
 

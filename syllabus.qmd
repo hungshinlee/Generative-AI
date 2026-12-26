@@ -13,11 +13,11 @@ subtitle: "Course setup, structure, and the generation budget"
 | Audience | Master's / PhD students |
 | Prerequisites | None required; linear algebra, probability and Python are soft expectations |
 | Format | 16 weeks × 3 hours: 15 lectures and one hands-on lab (W2); the other weeks also have an optional hands-on exercise |
-| Language | Lectures in Mandarin, slides in English |
+| Language | Taught in English (English-medium instruction); slides and this site are in English |
 | Demos | Run live in class on the lecturer's machine |
-| Hands-on exercises | Optional, in three platform layers (see [Resources](resources.qmd)); they count as **bonus credit** — how much is still to be announced |
+| Hands-on work | One lab project on the simulated arm, built up in milestones over the term — this is the graded part (see Assessment). Further exercises, in three platform layers (see [Resources](resources.qmd)), are optional |
 | Project hardware | Planned around a single 16 GB CUDA GPU that you provide yourself — a planning baseline, not a cap. The [memory table](resources.qmd#platforms-and-toolchain) shows which policies can be trained on it; the simulated version of the project needs only a laptop |
-| Assessment | Midterm report (40%), final paper (60%) |
+| Assessment | Midterm exam (20%), final exam (20%), lab milestones (60%) |
 | Depth | Graduate — derivations, the literature behind each idea, open problems |
 
 ## What the Course Is About
@@ -51,10 +51,10 @@ Handed out in week 1 and used every week after.
 4. **Does the evaluation measure "looks right" or "gets it done"?** Over how many trials, with how wide a confidence interval, and in scenes the model had already seen?
 5. **Are the samples new, or memorized?** For a policy, memorizing means it can only replay its demonstrations.
 
-## Term Projects
+## Lab Project
 
-The midterm report and the final paper follow one default shape: **teach your robot one thing.** Pick one task — in simulation is enough — and go all the way: a regression baseline → a generative policy → measure the generation time $T_{\text{gen}}$ and the success rate, with its confidence interval → change one design choice (chunk length, number of sampling steps, conditioning, amount of data) and explain what happened.
+There is no term paper. The graded hands-on work is one lab project, and its milestones follow one line: **teach the robot one thing, and measure it.** On one task in simulation you go all the way: a regression baseline → a generative policy → measure the generation time $T_{\text{gen}}$ and the success rate, with its confidence interval → change one design choice (chunk length, number of sampling steps, conditioning, amount of data) and explain what happened.
 
-Detailed requirements and templates are not out yet.
+The list of milestones, their weights and their deadlines are not out yet. The two exams are about the ideas, not the code.
 
 {{< include _includes/budget.md >}}

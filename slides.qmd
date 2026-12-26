@@ -1,12 +1,12 @@
 ---
 title: "Slides"
-subtitle: "English slides, Mandarin delivery — 0 of 16 weeks ready"
+subtitle: "Slides for the lectures — 0 of 16 weeks ready"
 toc: false
 ---
 
 <!-- 此檔由 scripts/build_weeks.py 從課程大綱過濾產生，請勿直接編輯。大綱正本在 private repo（$COURSE_OUTLINE），改完請重跑腳本。 -->
 
-The slides are written in English to accompany the Mandarin lectures. Each deck is a reveal.js page — open it in a browser, nothing to install.
+The slides are the ones used in the lectures, which are given in English. Each deck is a reveal.js page — open it in a browser, nothing to install.
 
 ::: {.callout-tip}
 ## Keyboard shortcuts

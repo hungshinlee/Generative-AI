@@ -500,6 +500,26 @@ def output_at_fork(policy, episodes, offsets=(0, 1, 2, 5)):
     policy.times = []
     return out
 
+# --- [pushed]
+def pushed(task, policy, direction):
+    """Wrap a policy so that it is pushed once, at the fork step.
+
+    At the first step past the fork point the policy's command is replaced by the step the
+    expert would take towards one side: `direction` +1 is a push to the left, -1 to the right.
+    Only that one command is replaced. From the next step on the policy decides again.
+    """
+    state = {}
+    def wrapped(k, q, scene):
+        if k == 0:
+            state["done"] = False
+        if not state["done"]:
+            x, _ = tip_jacobian(task, q)
+            if aim_point(x, scene, task.spec)[1] >= 1:               # the first step past the fork point
+                state["done"] = True
+                return expert(task, q, dict(scene, coin=direction))[0]
+        return policy(k, q, scene)
+    return wrapped
+
 # --- [time_policy]
 def time_policy(task, policy, seed, n=300, warm=20):
     """T_gen: time `plan` n times on one observation, after a warm-up. Milliseconds."""

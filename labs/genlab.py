@@ -533,4 +533,206 @@ def time_policy(task, policy, seed, n=300, warm=20):
     ms = np.array(policy.times) * 1000
     policy.times = []
     return dict(calls=n, median_ms=round(float(np.median(ms)), 3), p95_ms=round(float(np.percentile(ms, 95)), 3), max_ms=round(float(ms.max()), 3))
+
+# --- [chunk_exec]
+class ChunkExec:
+    """Turn a planner (observation in, a chunk of H commands out) into a closed-loop policy.
+
+    Without `ensemble_m`: a new chunk is generated every `He` steps and its first `He`
+    commands are executed in order. In between, the policy does not look at the observation.
+
+    With `ensemble_m` (temporal ensembling): a new chunk is generated at every step. The
+    command at step k is a weighted average of what every chunk that still covers step k
+    predicted for it, with weights w_i = exp(-m * i); i = 0 is the oldest of those chunks.
+    """
+    def __init__(self, plan, H, He, ensemble_m=None):
+        self.plan, self.H, self.He, self.m = plan, H, He, ensemble_m
+    def __call__(self, k, q, scene):
+        if k == 0:                                                   # a new episode: forget everything
+            self.buf, self.i, self.hist = None, 0, []
+            if hasattr(self.plan, "new_episode"):
+                self.plan.new_episode()
+        if self.m is None:
+            if self.buf is None or self.i >= self.He:
+                self.buf, self.i = self.plan(q, scene), 0            # look, and generate a new chunk
+            u = self.buf[min(self.i, self.H - 1)]
+            self.i += 1
+            return u
+        self.hist.append((k, self.plan(q, scene)))
+        self.hist = [(k0, c) for k0, c in self.hist if k - k0 < self.H]
+        preds = np.array([c[k - k0] for k0, c in self.hist])         # the oldest chunk first
+        w = np.exp(-self.m * np.arange(len(preds)))
+        return (w[:, None] * preds).sum(0) / w.sum()
+
+# --- [reg_plan]
+class RegPlan:
+    """A regression network as a planner: one observation in, H joint targets out. Nothing is sampled."""
+    def __init__(self, net, norm, H, coin_visible=False):
+        self.net, self.norm, self.H, self.coin_visible, self.times = net, norm, H, coin_visible, []
+    def __call__(self, q, scene):
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            o = torch.tensor(self.norm.x(observation(q, scene, self.coin_visible).astype(np.float32)))[None]
+            chunk = q[None] + self.norm.yinv(self.net(o).numpy().reshape(self.H, 6))
+        self.times.append(time.perf_counter() - t0)
+        return chunk
+    plan = __call__                                                  # the name that time_policy calls
+
+# --- [fork_chunks]
+def chunk_crosses_fork(episodes, H):
+    """One flag per training row (in the order of make_xy): True where the observation cannot
+    yet tell the coin (the row is at or before the fork step) while the H-step target already
+    reaches past the fork step. For H = 1 that is the fork step itself."""
+    return np.concatenate([[k <= ep["fork"] and (k + H - 1 > ep["fork"] or (H == 1 and k == ep["fork"]))
+                            for k in range(len(ep["q"]))] for ep in episodes])
+
+def side_signal(chunk, q, j=7):
+    """How far the chunk has turned the base joint by its step j, in radians. Positive is to the right."""
+    return float(chunk[j, 0] - q[0])
+
+def fork_chunks(plan, episodes, n_each=1, j=7):
+    """What a planner outputs at the fork step of every demonstration, reduced to one number per
+    chunk (side_signal). `ratio` compares its mean size with the expert's. A chunk counts as
+    `middle` when the number is less than half the expert's mean size, otherwise as left or right."""
+    expert_sig = np.array([ep["u"][min(ep["fork"] + j, len(ep["u"]) - 1), 0] - ep["q"][ep["fork"], 0] for ep in episodes])
+    mag = float(np.abs(expert_sig).mean())
+    sig = []
+    for ep in episodes:
+        k = ep["fork"]
+        for _ in range(n_each):
+            sig.append(side_signal(plan(ep["q"][k], ep["scene"]), ep["q"][k], j))
+    sig = np.array(sig)
+    mid = np.abs(sig) < 0.5 * mag
+    return dict(n=len(sig), ratio=round(float(np.abs(sig).mean() / mag), 3), middle=round(float(mid.mean()), 3),
+                left=round(float(((sig < 0) & ~mid).mean()), 3), right=round(float(((sig > 0) & ~mid).mean()), 3))
+
+# --- [cvae]
+class CVAE(nn.Module):
+    """A conditional VAE for action chunks, with the parts of ACT in a small MLP version.
+
+    encoder  q(z | o, A): observation and the demonstrated chunk in, mean and log-variance of z out
+    decoder  the policy:  observation and z in, a chunk out
+    prior    p(z) = N(0, I); it does not look at the observation
+    """
+    def __init__(self, n_o, n_y, n_z):
+        super().__init__()
+        self.enc, self.dec, self.n_z = mlp(n_o + n_y, 2 * n_z), mlp(n_o + n_z, n_y), n_z
+    def encode(self, o, y):
+        mu, logvar = self.enc(torch.cat([o, y], 1)).chunk(2, 1)
+        return mu, logvar.clamp(-12, 6)
+    def decode(self, o, z):
+        return self.dec(torch.cat([o, z], 1))
+
+def kl_normal(mu, logvar):
+    """KL( N(mu, diag exp(logvar)) || N(0, I) ) for every row, in nats."""
+    return 0.5 * (mu ** 2 + logvar.exp() - 1 - logvar).sum(1)
+
+# --- [train_cvae]
+def train_cvae(train, beta, seed=0, H=16, n_z=2, steps=10000, C=SPEC):
+    """Train the CVAE on demonstrations. Loss: squared reconstruction error + beta * KL.
+
+    The reconstruction error is summed over the H * 6 normalised numbers of a chunk, so
+    `beta` is the price of one nat of KL in those units. The numbers returned are averages
+    over the last 100 training steps: the reconstruction error per number, and the KL in nats.
+    """
+    torch.manual_seed(seed)
+    g = torch.Generator().manual_seed(seed)
+    Xtr, Ytr = make_xy(train, H, False)
+    norm = Norm(Xtr, Ytr)
+    X, Y = torch.tensor(norm.x(Xtr)), torch.tensor(norm.y(Ytr)).flatten(1)
+    net = CVAE(X.shape[1], Y.shape[1], n_z)
+    opt = torch.optim.Adam(net.parameters(), lr=C["LR"])
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=C["LR"] / 50)
+    t0, last = time.perf_counter(), []
+    for it in range(steps):
+        idx = torch.randint(0, len(X), (C["BATCH"],), generator=g)
+        mu, logvar = net.encode(X[idx], Y[idx])                      # the encoder looks at the answer
+        z = mu + (0.5 * logvar).exp() * torch.randn(mu.shape, generator=g)      # reparameterization
+        rec = ((net.decode(X[idx], z) - Y[idx]) ** 2).sum(1).mean()  # reconstruction
+        kl = kl_normal(mu, logvar).mean()                            # the price of what the encoder said
+        loss = rec + beta * kl
+        opt.zero_grad(); loss.backward(); opt.step(); sched.step()
+        if it >= steps - 100:
+            last.append((rec.item() / Y.shape[1], kl.item()))
+    net.eval()
+    info = dict(beta=beta, seed=seed, H=H, n_z=n_z, steps=steps, seconds=round(time.perf_counter() - t0, 2),
+                params=sum(p.numel() for p in net.parameters()),
+                recon_mse_per_dim=float(np.mean([a for a, _ in last])), kl_nats=float(np.mean([b for _, b in last])))
+    return net, norm, info
+
+# --- [cvae_plan]
+class CVAEPlan:
+    """The decoder of a trained CVAE as a planner. The encoder is not used: there is no answer to show it.
+
+    mode "zero":    z = 0, the mean of the prior (what ACT does at test time)
+    mode "chunk":   a new z from the prior for every chunk
+    mode "episode": one z from the prior per episode, kept for all its chunks
+    A `z` passed in the call overrides the mode.
+    """
+    def __init__(self, net, norm, mode, H, seed=99):
+        self.net, self.norm, self.mode, self.H, self.times = net, norm, mode, H, []
+        self.g, self.z_ep = torch.Generator().manual_seed(seed), None
+    def new_episode(self):
+        self.z_ep = torch.randn((1, self.net.n_z), generator=self.g)
+    def __call__(self, q, scene, z=None):
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            o = torch.tensor(self.norm.x(observation(q, scene).astype(np.float32)))[None]
+            if z is None:
+                z = (torch.zeros((1, self.net.n_z)) if self.mode == "zero" else self.z_ep if self.mode == "episode"
+                     else torch.randn((1, self.net.n_z), generator=self.g))
+            chunk = q[None] + self.norm.yinv(self.net.decode(o, z).numpy().reshape(self.H, 6))
+        self.times.append(time.perf_counter() - t0)
+        return chunk
+    plan = __call__                                                  # the name that time_policy calls
+
+# --- [latent_stats]
+def encode_rows(net, norm, episodes, H):
+    """Run the encoder on every training row of `episodes`. Returns its mean (rows, n_z) and the KL of every row in nats."""
+    X, Y = make_xy(episodes, H, False)
+    with torch.no_grad():
+        mu, logvar = net.encode(torch.tensor(norm.x(X)), torch.tensor(norm.y(Y)).flatten(1))
+    return mu.numpy(), kl_normal(mu, logvar).numpy()
+
+def encode_fork(net, norm, episodes, H):
+    """The encoder's mean of z on the fork-step row of every episode: (episodes, n_z)."""
+    X = np.array([observation(ep["q"][ep["fork"]], ep["scene"]) for ep in episodes], np.float32)
+    Y = np.array([np.vstack([ep["u"], np.repeat(ep["u"][-1:], H, 0)])[ep["fork"]:ep["fork"] + H] - ep["q"][ep["fork"]] for ep in episodes], np.float32)
+    with torch.no_grad():
+        return net.encode(torch.tensor(norm.x(X)), torch.tensor(norm.y(Y)).flatten(1))[0].numpy()
+
+def coin_from_z(mu_fork, episodes, fit=0.7):
+    """Guess the coin from z alone: fit a straight line on the first 70% of the episodes, count on the rest."""
+    coin = np.array([ep["scene"]["coin"] for ep in episodes], float)
+    n_fit = int(fit * len(episodes))
+    A = np.hstack([mu_fork[:n_fit], np.ones((n_fit, 1))])
+    w = np.linalg.lstsq(A.T @ A + 1e-6 * np.eye(A.shape[1]), A.T @ coin[:n_fit], rcond=None)[0]
+    guess = np.sign(np.hstack([mu_fork[n_fit:], np.ones((len(episodes) - n_fit, 1))]) @ w)
+    return dict(correct=int((guess == coin[n_fit:]).sum()), n=len(episodes) - n_fit)
+
+# --- [real_chunks]
+def real_xy(episodes, H):
+    """Training pairs from a LeRobot recording: the joint state in, the next H commands out, relative to the state."""
+    X, Y = [], []
+    for ep in episodes:
+        U = np.vstack([ep["u"], np.repeat(ep["u"][-1:], H, 0)])
+        for k in range(len(ep["q"])):
+            X.append(ep["q"][k]); Y.append(U[k:k + H] - ep["q"][k])
+    return np.array(X, np.float32), np.array(Y, np.float32)
+
+def train_arrays(Xtr, Ytr, steps=10000, seed=0, C=SPEC):
+    """The training loop of train_regression on plain arrays. Returns the network and the normaliser."""
+    torch.manual_seed(seed)
+    g = torch.Generator().manual_seed(seed)
+    norm = Norm(Xtr, Ytr)
+    X, Y = torch.tensor(norm.x(Xtr)), torch.tensor(norm.y(Ytr)).flatten(1)
+    net = mlp(X.shape[1], Y.shape[1], C)
+    opt = torch.optim.Adam(net.parameters(), lr=C["LR"])
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=C["LR"] / 50)
+    for it in range(steps):
+        idx = torch.randint(0, len(X), (C["BATCH"],), generator=g)
+        loss = ((net(X[idx]) - Y[idx]) ** 2).mean()
+        opt.zero_grad(); loss.backward(); opt.step(); sched.step()
+    net.eval()
+    return net, norm
 # --- [end]

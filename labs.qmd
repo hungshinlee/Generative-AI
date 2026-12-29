@@ -8,9 +8,9 @@ The lab project is the graded hands-on part of the course (see [Syllabus](syllab
 ## How it works
 
 - **Each milestone is one notebook.** Click *Open in Colab*, choose *File → Save a copy in Drive*, then *Runtime → Run all*. A school Google account is enough.
-- **Nothing to install, no GPU.** The notebooks run on Colab's default runtime. Milestone 1 takes about five minutes from start to finish, most of it spent training two small networks.
+- **Nothing to install, no GPU.** The notebooks run on Colab's default runtime. Milestone 1 takes about five minutes from start to finish, most of it spent training two small networks. Milestone 2 trains eleven small networks and takes longer: start *Run all* and read while it trains.
 - **The robot is simulated.** It is the SO-101, a six-joint open-source arm, simulated in [MuJoCo](https://mujoco.org/). Your code depends only on the core MuJoCo interface (a model, a state and a step function) plus NumPy, pandas and PyTorch, so it keeps working when faster-moving robotics frameworks change.
-- **Everyone starts from the same numbers, and one part is your own.** With the default settings a notebook gives the same counts on every machine, and it checks them for you. One step in each milestone uses a random seed derived from your student ID, so those results are yours alone.
+- **Everyone starts from the same numbers, and one part is your own.** With the default settings a notebook reproduces the success counts of a reference run, and it checks them for you. One step in each milestone uses a random seed derived from your student ID, so those results are yours alone.
 - **Nothing has to be carried from one milestone to the next.** Every notebook records its own data from fixed random seeds. The functions you build in milestone 1 are collected in `genlab.py`, and later notebooks load that file.
 
 ## Milestones
@@ -18,7 +18,8 @@ The lab project is the graded hands-on part of the course (see [Syllabus](syllab
 | # | Week | What you build | Notebook |
 |:--|:----|:--------------------------------------------|:-------------------------|
 | 1 | W2 | Record demonstrations from a scripted expert that passes a post on the left or on the right, and store them as a table (the same columns also on a recording from a real arm); check whether the data really contains two ways, and for how long the observation cannot tell them apart; train two regression policies; measure what they output where the two ways split, how often they succeed in the closed loop (with an interval), and how long one decision takes; the first row of your generation budget | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hungshinlee/Generative-AI/blob/main/labs/m1_demos_and_regression.ipynb)<br>[view on GitHub](https://github.com/hungshinlee/Generative-AI/blob/main/labs/m1_demos_and_regression.ipynb) |
-| 2 onwards | from W3 | The later milestones build on this one, on the same arm and the same task | *Not yet available* |
+| 2 | W3 | Let the policy output a chunk of 16 actions and write the loop that executes it; train the regression with chunks that serves as the baseline for all later milestones, and vary how many steps are executed before the policy looks again; train a small conditional VAE policy with the parts of ACT, look at what its encoder puts into the latent variable, compare three ways of choosing the latent variable at test time, and vary its price $\beta$; run the chunk code on a recording from a real arm; one more row of your generation budget | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hungshinlee/Generative-AI/blob/main/labs/m2_chunks_and_cvae.ipynb)<br>[view on GitHub](https://github.com/hungshinlee/Generative-AI/blob/main/labs/m2_chunks_and_cvae.ipynb) |
+| 3 onwards | from W5 | The later milestones build on these, on the same arm and the same task | *Not yet available* |
 
 Each notebook ends with a list of what to hand in. How the milestones are handed in, their weights and their deadlines are announced in class.
 
@@ -28,4 +29,4 @@ The notebooks run unchanged in Jupyter once `mujoco`, `numpy`, `pandas`, `pyarro
 
 ## Versions
 
-The notebooks are written for `mujoco` 4.2.0 and pin that version when they run on Colab. The arm model is the `robotstudio_so101` folder of the [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), at commit `0b8773a` (Apache-2.0 licence). Milestone 1 also reads one file of the public dataset [`lerobot/svla_so101_pickplace`](https://huggingface.co/datasets/lerobot/svla_so101_pickplace) (Apache-2.0 licence), pinned at revision `f641879`. Colab updates its own Python from time to time; if a notebook stops working, please report it.
+The notebooks are written for `mujoco` 4.2.0 and pin that version when they run on Colab. The arm model is the `robotstudio_so101` folder of the [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), at commit `0b8773a` (Apache-2.0 licence). Milestones 1 and 2 also read one file of the public dataset [`lerobot/svla_so101_pickplace`](https://huggingface.co/datasets/lerobot/svla_so101_pickplace) (Apache-2.0 licence), pinned at revision `f641879`. Colab updates its own Python from time to time; if a notebook stops working, please report it.

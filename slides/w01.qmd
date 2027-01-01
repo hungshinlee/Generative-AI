@@ -258,7 +258,7 @@ Why 1 · one of the two derivations to be able to explain step by step
 ## The same line, with the corridor's numbers
 
 $$
-f^\star \;=\; \tfrac{23}{40} \times (-0.5) \;+\; \tfrac{17}{40} \times (+0.5) \;=\; -0.075 \qquad\text{and nobody answered } -0.075
+f^\star \;=\; \tfrac{23}{40} \times (-0.5) \;+\; \tfrac{17}{40} \times (+0.5) \;=\; -0.075 \qquad\text{and nobody answered } {-0.075}
 $$
 
 | left : right | 40 : 0 | 30 : 10 | 23 : 17 | 20 : 20 | 0 : 40 |
@@ -281,7 +281,7 @@ Corrects the box on p3 · corridor-data.json
 - 23 left, 17 right: the median is *left*, on the larger group. That helps
 - Exactly half and half: every value between the two groups scores the same. Five trained networks answered between $-0.02$ and $0.01$ at $c = 0.8$: still the middle
 - Either way, the smaller group's way is gone
-- Squared error is the log-likelihood of **one Gaussian peak**, $p_\theta(\mathbf{x} \mid \mathbf{c}) = \mathcal{N}(f_\theta(\mathbf{c}), \sigma^2 \mathbf{I})$; absolute error, of one Laplace peak. Regression is already a generative model, with one peak
+- Minimising squared error is maximising the likelihood of **one Gaussian peak**, $p_\theta(\mathbf{x} \mid \mathbf{c}) = \mathcal{N}(f_\theta(\mathbf{c}), \sigma^2 \mathbf{I})$; absolute error, of one Laplace peak. Regression is already a generative model, with one peak
 
 ::: {.footer}
 Advanced · five seeds: w01-data.json (toy)
@@ -462,7 +462,7 @@ route: p8 · first half: p11–p27 · second half: p29–p49
 - Who uses the samples: a **policy** (weeks 8 to 11), and signals that play out in time — **sound** (week 12), **video and world models** (week 13)
 
 ::: {.footer}
-A table of contents: weeks 3 to 7 open one row each · corrects the box on p20
+A table of contents: weeks 3 to 7 open the first three rows · corrects the box on p20
 :::
 
 ## GANs, normalizing flows, energy-based models: not replaced {.advanced}

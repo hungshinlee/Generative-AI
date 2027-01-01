@@ -262,14 +262,14 @@ def build_supplements():
     written.append(write(os.path.join(ROOT, "supplements.qmd"), "\n".join([
         "---",
         'title: "Supplements"',
-        'subtitle: "Guides that go with the lab project and the exams"',
+        'subtitle: "Guides that go with the midterm and final topic analyses"',
         "toc: false",
         "---",
         "",
         SUP_BANNER,
         "",
-        "These guides go with the assessed work: the lab milestones (60%) and the "
-        "two exams (20% each).",
+        "These guides go with the assessed work: the midterm topic analysis (40%) and the "
+        "final one (60%).",
         "",
     ] + rows + [""])))
     return written

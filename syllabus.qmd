@@ -12,12 +12,12 @@ subtitle: "Course setup, structure, and the generation budget"
 | Semester | Spring 2027 (115 學年度第 2 學期) |
 | Audience | Master's / PhD students |
 | Prerequisites | None required; linear algebra, probability and Python are soft expectations |
-| Format | 14 weeks × 3 hours: 13 lectures and one hands-on lab (W2); the other weeks also have an optional hands-on exercise. The midterm exam comes after W7 and the final exam after W14; neither takes up one of the 14 weeks |
+| Format | 14 weeks × 3 hours: 13 lectures and one hands-on lab (W2); the other weeks also have an optional hands-on exercise. The midterm falls after W7 and the final after W14; neither takes up one of the 14 weeks, and neither is an exam (see Assessment) |
 | Language | Taught in English (English-medium instruction); slides and this site are in English |
 | Demos | Run live in class on the lecturer's machine |
-| Hands-on work | One lab project on the simulated arm, built up in milestones over the term — this is the graded part (see Assessment). Further exercises, in three platform layers (see [Resources](resources.qmd)), are optional |
+| Hands-on work | One lab project on the simulated arm, built up in milestones over the term. It is optional and **not graded**: you do it to see for yourself what the lectures show. Further exercises, in three platform layers (see [Resources](resources.qmd)), are optional too |
 | Project hardware | Planned around a single 16 GB CUDA GPU that you provide yourself — a planning baseline, not a cap. The [memory table](resources.qmd#platforms-and-toolchain) shows which policies can be trained on it; the simulated version of the project needs only a laptop |
-| Assessment | Midterm exam (20%), final exam (20%), lab milestones (60%) |
+| Assessment | Midterm (40%): a first analysis of a research topic you choose. Final (60%): the revised, detailed version. There are no exams |
 | Depth | Graduate — derivations, the literature behind each idea, open problems |
 
 ## What the Course Is About
@@ -39,7 +39,7 @@ Sound is the second place where a sample is used the moment it is made: once pla
 | **Part II — Generative Policies** | W8–W11 | Conditioning and guidance; Diffusion Policy and action chunking; few-step sampling and real-time chunking; vision-language-action models — how a vision-language model is given actions, and what it takes to put one to work on a low-cost arm |
 | **Part III — Sound, Video, Worlds, and Evaluation** | W12–W14 | Streaming speech generation and full-duplex dialogue; image and video generation, and world models that respond to actions; evaluation, safety and open problems |
 
-W5 to W7 are the hinge: every model from W8 to W13 is diffusion, flow matching or autoregression plus a condition. The midterm exam covers Part I (W1–W7).
+W5 to W7 are the hinge: every model from W8 to W13 is diffusion, flow matching or autoregression plus a condition. The midterm falls right after Part I (W1–W7).
 
 ## Five Questions for Reading a Generative-Model Paper
 
@@ -51,10 +51,16 @@ Handed out in week 1 and used every week after.
 4. **Does the evaluation measure "looks right" or "gets it done"?** Over how many trials, with how wide a confidence interval, and in scenes the model had already seen?
 5. **Are the samples new, or memorized?** For a policy, memorizing means it can only replay its demonstrations.
 
+## Midterm and Final: a Topic Analysis
+
+The course is assessed by one piece of written work, handed in twice. You look for a question that is worth researching, investigating or solving — in everyday life, or in what you have learned — and you analyse it. The midterm (40%) is the first analysis; the final (60%) is the revised, detailed version of the same work. You may use AI tools freely for the research, and the lecturer checks the claims and sources you hand in. No experiments are required, and there are no exams.
+
+One shape a topic can take is the line of the lab project below: **teach your robot one thing.** Detailed requirements, templates and deadlines are not out yet.
+
 ## Lab Project
 
-There is no term paper. The graded hands-on work is one lab project, and its milestones follow one line: **teach the robot one thing, and measure it.** On one task in simulation you go all the way: a regression baseline → a generative policy → measure the generation time $T_{\text{gen}}$ and the success rate, with its confidence interval → change one design choice (chunk length, number of sampling steps, conditioning, amount of data) and explain what happened.
+The lab project is optional and not graded. Its milestones follow one line: **teach the robot one thing, and measure it.** On one task in simulation you go all the way: a regression baseline → a generative policy → measure the generation time $T_{\text{gen}}$ and the success rate, with its confidence interval → change one design choice (chunk length, number of sampling steps, conditioning, amount of data) and explain what happened.
 
-The list of milestones, their weights and their deadlines are not out yet. The two exams are about the ideas, not the code.
+The notebooks are published on the [Lab](labs.qmd) page as they are tested.
 
 {{< include _includes/budget.md >}}

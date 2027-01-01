@@ -8,7 +8,7 @@
 | **W4** | Autoregressive Generation and Tokenization: Turning a Continuous World into Tokens<br>[Autoregressive 生成與 tokenization：把連續的世界變成 token]{.wk-zh} | Foundations of Generative Modeling | — |
 | **W5** | Diffusion I: Noising, Denoising, and the Score<br>[Diffusion I：加噪、去噪與 score]{.wk-zh} | Foundations of Generative Modeling | — |
 | **W6** | Diffusion II: Continuous Generation Time, a Family of Samplers, and DDIM<br>[Diffusion II：連續的生成時間、一族抽樣器與 DDIM]{.wk-zh} | Foundations of Generative Modeling | — |
-| **W7** | Flow Matching: Learning the Velocity Directly, Straightening the Path, and Its Relation to Diffusion<br>[Flow matching：直接學 velocity，把路走直——以及它和 diffusion 是不是同一個模型]{.wk-zh} | Foundations of Generative Modeling | — |
+| **W7** | Flow Matching: Learning the Velocity Directly, and Its Relation to Diffusion<br>[Flow matching：直接學 velocity——以及它和 diffusion 是不是同一個模型]{.wk-zh} | Foundations of Generative Modeling | — |
 | **W8** | Conditioning and Guidance: Who the Model Listens To, and How Hard<br>[Conditioning 與 guidance：模型聽誰的、聽得多用力]{.wk-zh} | Generative Policies | — |
 | **W9** | Diffusion Policy and Action Chunking: Turning a Generative Model into a Controller<br>[Diffusion Policy 與 action chunking：把生成模型變成控制器]{.wk-zh} | Generative Policies | — |
 | **W10** | Real-Time Generation: Few-Step Sampling, Distillation, and Real-Time Chunking<br>[即時生成：少步數抽樣、distillation 與 real-time chunking]{.wk-zh} | Generative Policies | — |

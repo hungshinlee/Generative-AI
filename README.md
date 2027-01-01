@@ -2,7 +2,7 @@
 
 **生成式 AI：生成模型的原理與實作**
 
-A graduate course (Master's / PhD), taught in English: 14 weeks × 3 hours (13 lectures and one hands-on lab), with a lab project that runs through the term; slides and the course site are in English. Assessment is a midterm exam (20%), a final exam (20%) and the milestones of the lab project (60%); the two exams are held in addition to the 14 weeks.
+A graduate course (Master's / PhD), taught in English: 14 weeks × 3 hours (13 lectures and one hands-on lab), with an optional lab project that runs through the term; slides and the course site are in English. Assessment is a written analysis of a research topic chosen by the student: a first version at the midterm (40%) and the revised, detailed version at the final (60%). There are no exams, and the lab project is not graded.
 
 **Course site:** <https://hungshinlee.github.io/Generative-AI/>
 
@@ -26,7 +26,7 @@ The course is built around one question: **why is a modern robot policy — or a
 | W4 Autoregressive Generation and Tokenization: Turning a Continuous World into Tokens | W11 Vision-Language-Action Models: From VLMs to Actions, and Making One Work on a Low-Cost Arm |  |
 | W5 Diffusion I: Noising, Denoising, and the Score |  |  |
 | W6 Diffusion II: Continuous Generation Time, a Family of Samplers, and DDIM |  |  |
-| W7 Flow Matching: Learning the Velocity Directly, Straightening the Path, and Its Relation to Diffusion |  |  |
+| W7 Flow Matching: Learning the Velocity Directly, and Its Relation to Diffusion |  |  |
 
 ⚙ marks the hands-on lab week; ♪ marks the sound week.
 

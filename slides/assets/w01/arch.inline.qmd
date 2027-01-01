@@ -1,0 +1,694 @@
+<!-- 由 scripts/make_figs_w01.py 產生，勿手改；投影片用 {{< include assets/w01/arch.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 500" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-arch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="440" y="30" font-size="27" fill="#1f2328" text-anchor="middle" font-weight="700">training</text><text x="970" y="30" font-size="27" fill="#1f2328" text-anchor="middle" font-weight="700">use</text><text x="20" y="126" font-size="27" fill="#0b5cad" text-anchor="start" font-weight="700">regression</text><text x="20" y="158" font-size="23" fill="#6b7280" text-anchor="start" font-weight="400">one answer</text><rect x="190" y="46" width="500" height="190" rx="10" fill="#fbfcfd" stroke="#d1d5db" stroke-width="1.4"/><rect x="200" y="60" width="112" height="70" rx="8" fill="#f6f8fa" stroke="#d1d5db" stroke-width="1.6"/><svg x="249.79" y="68.0283" width="12.42" height="26.7116" viewBox="0 0 12.42 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t8-figure_1">
+  <g id="t8-patch_1">
+   <path d="M 0 26.711625 
+L 12.42 26.711625 
+L 12.42 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t8-text_1">
+   <!-- $\mathbf{c}$ -->
+   <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t8-Cmb10-63" d="M 1594 -38 
+Q 1172 -38 858 150 
+Q 544 338 378 667 
+Q 213 997 213 1422 
+Q 213 1738 308 2008 
+Q 403 2278 579 2478 
+Q 756 2678 1017 2789 
+Q 1278 2900 1594 2900 
+Q 1969 2900 2276 2762 
+Q 2584 2625 2584 2297 
+Q 2584 2119 2468 2000 
+Q 2353 1881 2175 1881 
+Q 1997 1881 1878 2003 
+Q 1759 2125 1759 2297 
+Q 1759 2491 1881 2591 
+Q 1766 2619 1600 2619 
+Q 1406 2619 1293 2497 
+Q 1181 2375 1132 2194 
+Q 1084 2013 1070 1830 
+Q 1056 1647 1056 1428 
+Q 1056 1134 1098 876 
+Q 1141 619 1287 431 
+Q 1434 244 1716 244 
+Q 1950 244 2112 398 
+Q 2275 553 2338 788 
+Q 2363 828 2413 838 
+L 2578 838 
+Q 2656 816 2656 750 
+Q 2656 744 2650 716 
+Q 2553 363 2261 162 
+Q 1969 -38 1594 -38 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t8-Cmb10-63" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="256" y="117" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">condition</text><rect x="200" y="150" width="112" height="70" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/><svg x="248.686" y="158.028" width="14.628" height="26.7116" viewBox="0 0 14.628 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t9-figure_1">
+  <g id="t9-patch_1">
+   <path d="M 0 26.711625 
+L 14.628 26.711625 
+L 14.628 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t9-text_1">
+   <!-- $\mathbf{x}$ -->
+   <g style="fill: #b45309" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t9-Cmb10-78" d="M 109 0 
+L 109 325 
+Q 628 325 678 384 
+L 1381 1350 
+L 588 2516 
+L 141 2516 
+L 141 2841 
+L 1606 2841 
+L 1606 2516 
+L 1331 2516 
+L 1766 1881 
+L 2181 2463 
+Q 2181 2491 2072 2503 
+Q 1963 2516 1888 2516 
+L 1888 2841 
+L 3156 2841 
+L 3156 2516 
+Q 2638 2516 2584 2456 
+L 1959 1594 
+L 2816 325 
+L 3272 325 
+L 3272 0 
+L 1797 0 
+L 1797 325 
+L 2075 325 
+L 1575 1063 
+L 1081 378 
+Q 1081 356 1193 340 
+Q 1306 325 1381 325 
+L 1381 0 
+L 109 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t9-Cmb10-78" transform="translate(0 0.609375)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="256" y="207" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">answer</text><rect x="340" y="80" width="140" height="80" rx="8" fill="#eef2ff" stroke="#0b5cad" stroke-width="2"/><text x="410" y="114" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="700">network</text><text x="410" y="142" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">called once</text><rect x="512" y="110" width="164" height="100" rx="8" fill="#fff" stroke="#6b7280" stroke-width="1.6"/><text x="594" y="140" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="700">loss</text><text x="594" y="168" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">how far from</text><text x="594" y="196" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">the answer?</text><line x1="312" y1="96" x2="338" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><line x1="480" y1="126" x2="510" y2="146" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><line x1="312" y1="186" x2="510" y2="178" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><g class="fragment" data-fragment-index="1"><rect x="720" y="46" width="500" height="190" rx="10" fill="#fbfcfd" stroke="#d1d5db" stroke-width="1.4"/><rect x="730" y="104" width="112" height="70" rx="8" fill="#f6f8fa" stroke="#d1d5db" stroke-width="1.6"/><svg x="779.79" y="112.028" width="12.42" height="26.7116" viewBox="0 0 12.42 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t10-figure_1">
+  <g id="t10-patch_1">
+   <path d="M 0 26.711625 
+L 12.42 26.711625 
+L 12.42 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t10-text_1">
+   <!-- $\mathbf{c}$ -->
+   <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t10-Cmb10-63" d="M 1594 -38 
+Q 1172 -38 858 150 
+Q 544 338 378 667 
+Q 213 997 213 1422 
+Q 213 1738 308 2008 
+Q 403 2278 579 2478 
+Q 756 2678 1017 2789 
+Q 1278 2900 1594 2900 
+Q 1969 2900 2276 2762 
+Q 2584 2625 2584 2297 
+Q 2584 2119 2468 2000 
+Q 2353 1881 2175 1881 
+Q 1997 1881 1878 2003 
+Q 1759 2125 1759 2297 
+Q 1759 2491 1881 2591 
+Q 1766 2619 1600 2619 
+Q 1406 2619 1293 2497 
+Q 1181 2375 1132 2194 
+Q 1084 2013 1070 1830 
+Q 1056 1647 1056 1428 
+Q 1056 1134 1098 876 
+Q 1141 619 1287 431 
+Q 1434 244 1716 244 
+Q 1950 244 2112 398 
+Q 2275 553 2338 788 
+Q 2363 828 2413 838 
+L 2578 838 
+Q 2656 816 2656 750 
+Q 2656 744 2650 716 
+Q 2553 363 2261 162 
+Q 1969 -38 1594 -38 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t10-Cmb10-63" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="786" y="161" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">condition</text><rect x="878" y="100" width="140" height="80" rx="8" fill="#eef2ff" stroke="#0b5cad" stroke-width="2"/><text x="948" y="134" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="700">network</text><text x="948" y="162" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">called once</text><rect x="1058" y="90" width="148" height="100" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="1100.64" y="120" font-size="23" fill="#15803d" text-anchor="start" font-weight="700" textLength="41.9" lengthAdjust="spacing">one</text><svg x="1148.73" y="99.0283" width="14.628" height="26.7116" viewBox="0 0 14.628 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t11-figure_1">
+  <g id="t11-patch_1">
+   <path d="M 0 26.711625 
+L 14.628 26.711625 
+L 14.628 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t11-text_1">
+   <!-- $\mathbf{x}$ -->
+   <g style="fill: #15803d" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t11-Cmb10-78" d="M 109 0 
+L 109 325 
+Q 628 325 678 384 
+L 1381 1350 
+L 588 2516 
+L 141 2516 
+L 141 2841 
+L 1606 2841 
+L 1606 2516 
+L 1331 2516 
+L 1766 1881 
+L 2181 2463 
+Q 2181 2491 2072 2503 
+Q 1963 2516 1888 2516 
+L 1888 2841 
+L 3156 2841 
+L 3156 2516 
+Q 2638 2516 2584 2456 
+L 1959 1594 
+L 2816 325 
+L 3272 325 
+L 3272 0 
+L 1797 0 
+L 1797 325 
+L 2075 325 
+L 1575 1063 
+L 1081 378 
+Q 1081 356 1193 340 
+Q 1306 325 1381 325 
+L 1381 0 
+L 109 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t11-Cmb10-78" transform="translate(0 0.609375)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="1132" y="148" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">the same</text><text x="1132" y="176" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">every time</text><line x1="842" y1="140" x2="876" y2="140" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><line x1="1018" y1="140" x2="1056" y2="140" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><text x="970" y="222" font-size="23" fill="#dc2626" text-anchor="middle" font-weight="700">the answer is gone; the network stays</text></g><g class="fragment" data-fragment-index="2"><text x="20" y="346" font-size="27" fill="#15803d" text-anchor="start" font-weight="700">sampler</text><text x="20" y="378" font-size="23" fill="#6b7280" text-anchor="start" font-weight="400">a draw</text><rect x="190" y="256" width="500" height="236" rx="10" fill="#fbfcfd" stroke="#d1d5db" stroke-width="1.4"/><rect x="204" y="268" width="104" height="56" rx="8" fill="#f6f8fa" stroke="#d1d5db" stroke-width="1.6"/><svg x="248.71" y="279.381" width="14.58" height="31.3571" viewBox="0 0 14.58 31.357125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t12-figure_1">
+  <g id="t12-patch_1">
+   <path d="M 0 31.357125 
+L 14.58 31.357125 
+L 14.58 0 
+L 0 0 
+L 0 31.357125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t12-text_1">
+   <!-- $\mathbf{c}$ -->
+   <g style="fill: #1f2328" transform="translate(0 24.618938) scale(0.324 -0.324)">
+    <defs>
+     <path id="t12-Cmb10-63" d="M 1594 -38 
+Q 1172 -38 858 150 
+Q 544 338 378 667 
+Q 213 997 213 1422 
+Q 213 1738 308 2008 
+Q 403 2278 579 2478 
+Q 756 2678 1017 2789 
+Q 1278 2900 1594 2900 
+Q 1969 2900 2276 2762 
+Q 2584 2625 2584 2297 
+Q 2584 2119 2468 2000 
+Q 2353 1881 2175 1881 
+Q 1997 1881 1878 2003 
+Q 1759 2125 1759 2297 
+Q 1759 2491 1881 2591 
+Q 1766 2619 1600 2619 
+Q 1406 2619 1293 2497 
+Q 1181 2375 1132 2194 
+Q 1084 2013 1070 1830 
+Q 1056 1647 1056 1428 
+Q 1056 1134 1098 876 
+Q 1141 619 1287 431 
+Q 1434 244 1716 244 
+Q 1950 244 2112 398 
+Q 2275 553 2338 788 
+Q 2363 828 2413 838 
+L 2578 838 
+Q 2656 816 2656 750 
+Q 2656 744 2650 716 
+Q 2553 363 2261 162 
+Q 1969 -38 1594 -38 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t12-Cmb10-63" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg><rect x="204" y="334" width="104" height="56" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/><svg x="247.414" y="345.381" width="17.172" height="31.3571" viewBox="0 0 17.172 31.357125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t13-figure_1">
+  <g id="t13-patch_1">
+   <path d="M 0 31.357125 
+L 17.172 31.357125 
+L 17.172 0 
+L 0 0 
+L 0 31.357125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t13-text_1">
+   <!-- $\mathbf{x}$ -->
+   <g style="fill: #b45309" transform="translate(0 24.618938) scale(0.324 -0.324)">
+    <defs>
+     <path id="t13-Cmb10-78" d="M 109 0 
+L 109 325 
+Q 628 325 678 384 
+L 1381 1350 
+L 588 2516 
+L 141 2516 
+L 141 2841 
+L 1606 2841 
+L 1606 2516 
+L 1331 2516 
+L 1766 1881 
+L 2181 2463 
+Q 2181 2491 2072 2503 
+Q 1963 2516 1888 2516 
+L 1888 2841 
+L 3156 2841 
+L 3156 2516 
+Q 2638 2516 2584 2456 
+L 1959 1594 
+L 2816 325 
+L 3272 325 
+L 3272 0 
+L 1797 0 
+L 1797 325 
+L 2075 325 
+L 1575 1063 
+L 1081 378 
+Q 1081 356 1193 340 
+Q 1306 325 1381 325 
+L 1381 0 
+L 109 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t13-Cmb10-78" transform="translate(0 0.609375)"/>
+   </g>
+  </g>
+ </g>
+</svg><rect x="204" y="400" width="104" height="56" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/><svg x="248.548" y="411.381" width="14.904" height="31.3571" viewBox="0 0 14.904 31.357125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t14-figure_1">
+  <g id="t14-patch_1">
+   <path d="M 0 31.357125 
+L 14.904 31.357125 
+L 14.904 0 
+L 0 0 
+L 0 31.357125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t14-text_1">
+   <!-- $\boldsymbol{\epsilon}$ -->
+   <g style="fill: #6d28d9" transform="translate(0 24.618938) scale(0.324 -0.324)">
+    <defs>
+     <path id="t14-STIXGeneral-BoldItalic-3b5" d="M 531 1498 
+L 531 1504 
+Q 250 1664 250 1958 
+Q 250 2362 736 2659 
+Q 1222 2957 1856 2957 
+Q 2157 2957 2384 2797 
+Q 2611 2637 2611 2381 
+Q 2611 2189 2499 2057 
+Q 2387 1926 2214 1926 
+Q 2054 1926 1948 2022 
+Q 1843 2118 1843 2266 
+Q 1843 2362 1910 2467 
+Q 1978 2573 1978 2637 
+Q 1978 2682 1914 2714 
+Q 1850 2746 1786 2746 
+Q 1562 2746 1341 2512 
+Q 1120 2278 1120 1978 
+Q 1120 1645 1395 1645 
+Q 1421 1645 1513 1673 
+Q 1606 1702 1702 1702 
+Q 1926 1702 1926 1555 
+Q 1926 1338 1587 1338 
+Q 1562 1338 1494 1357 
+Q 1427 1376 1376 1376 
+Q 1120 1376 953 1187 
+Q 787 998 787 768 
+Q 787 582 908 454 
+Q 1030 326 1254 326 
+Q 1792 326 2170 858 
+L 2349 742 
+Q 1786 -83 1024 -83 
+Q 474 -83 221 137 
+Q -32 358 -32 685 
+Q -32 1248 531 1498 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t14-STIXGeneral-BoldItalic-3b5" transform="translate(0 0.796875)"/>
+   </g>
+  </g>
+ </g>
+</svg><rect x="336" y="306" width="160" height="114" rx="8" fill="#eef2ff" stroke="#0b5cad" stroke-width="2"/><text x="416" y="343" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="700">network</text><text x="416" y="371" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">one step:</text><text x="416" y="399" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">noisy to clean</text><rect x="522" y="312" width="154" height="100" rx="8" fill="#fff" stroke="#6b7280" stroke-width="1.6"/><text x="599" y="342" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="700">loss</text><text x="599" y="370" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">was that</text><text x="599" y="398" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">step right?</text><line x1="308" y1="296" x2="338" y2="330" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><line x1="308" y1="362" x2="338" y2="362" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><line x1="308" y1="428" x2="338" y2="394" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><line x1="490" y1="362" x2="520" y2="362" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/></g><g class="fragment" data-fragment-index="3"><rect x="720" y="256" width="500" height="236" rx="10" fill="#fbfcfd" stroke="#d1d5db" stroke-width="1.4"/><rect x="730" y="268" width="112" height="70" rx="8" fill="#f6f8fa" stroke="#d1d5db" stroke-width="1.6"/><svg x="779.79" y="276.028" width="12.42" height="26.7116" viewBox="0 0 12.42 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t15-figure_1">
+  <g id="t15-patch_1">
+   <path d="M 0 26.711625 
+L 12.42 26.711625 
+L 12.42 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t15-text_1">
+   <!-- $\mathbf{c}$ -->
+   <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t15-Cmb10-63" d="M 1594 -38 
+Q 1172 -38 858 150 
+Q 544 338 378 667 
+Q 213 997 213 1422 
+Q 213 1738 308 2008 
+Q 403 2278 579 2478 
+Q 756 2678 1017 2789 
+Q 1278 2900 1594 2900 
+Q 1969 2900 2276 2762 
+Q 2584 2625 2584 2297 
+Q 2584 2119 2468 2000 
+Q 2353 1881 2175 1881 
+Q 1997 1881 1878 2003 
+Q 1759 2125 1759 2297 
+Q 1759 2491 1881 2591 
+Q 1766 2619 1600 2619 
+Q 1406 2619 1293 2497 
+Q 1181 2375 1132 2194 
+Q 1084 2013 1070 1830 
+Q 1056 1647 1056 1428 
+Q 1056 1134 1098 876 
+Q 1141 619 1287 431 
+Q 1434 244 1716 244 
+Q 1950 244 2112 398 
+Q 2275 553 2338 788 
+Q 2363 828 2413 838 
+L 2578 838 
+Q 2656 816 2656 750 
+Q 2656 744 2650 716 
+Q 2553 363 2261 162 
+Q 1969 -38 1594 -38 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t15-Cmb10-63" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="786" y="325" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">condition</text><rect x="730" y="350" width="112" height="96" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/><svg x="779.652" y="357.028" width="12.696" height="26.7116" viewBox="0 0 12.696 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t16-figure_1">
+  <g id="t16-patch_1">
+   <path d="M 0 26.711625 
+L 12.696 26.711625 
+L 12.696 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t16-text_1">
+   <!-- $\boldsymbol{\epsilon}$ -->
+   <g style="fill: #6d28d9" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t16-STIXGeneral-BoldItalic-3b5" d="M 531 1498 
+L 531 1504 
+Q 250 1664 250 1958 
+Q 250 2362 736 2659 
+Q 1222 2957 1856 2957 
+Q 2157 2957 2384 2797 
+Q 2611 2637 2611 2381 
+Q 2611 2189 2499 2057 
+Q 2387 1926 2214 1926 
+Q 2054 1926 1948 2022 
+Q 1843 2118 1843 2266 
+Q 1843 2362 1910 2467 
+Q 1978 2573 1978 2637 
+Q 1978 2682 1914 2714 
+Q 1850 2746 1786 2746 
+Q 1562 2746 1341 2512 
+Q 1120 2278 1120 1978 
+Q 1120 1645 1395 1645 
+Q 1421 1645 1513 1673 
+Q 1606 1702 1702 1702 
+Q 1926 1702 1926 1555 
+Q 1926 1338 1587 1338 
+Q 1562 1338 1494 1357 
+Q 1427 1376 1376 1376 
+Q 1120 1376 953 1187 
+Q 787 998 787 768 
+Q 787 582 908 454 
+Q 1030 326 1254 326 
+Q 1792 326 2170 858 
+L 2349 742 
+Q 1786 -83 1024 -83 
+Q 474 -83 221 137 
+Q -32 358 -32 685 
+Q -32 1248 531 1498 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t16-STIXGeneral-BoldItalic-3b5" transform="translate(0 0.796875)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="786" y="406" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">random</text><text x="786" y="434" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">source</text><rect x="862" y="300" width="176" height="114" rx="8" fill="#eef2ff" stroke="#0b5cad" stroke-width="2"/><text x="950" y="337" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="700">same network</text><text x="868.261" y="365" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="63.7" lengthAdjust="spacing">called</text><svg x="938.152" y="344.028" width="22.356" height="26.7116" viewBox="0 0 22.356 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t17-figure_1">
+  <g id="t17-patch_1">
+   <path d="M 0 26.711625 
+L 22.356 26.711625 
+L 22.356 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t17-text_1">
+   <!-- $N$ -->
+   <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t17-Cmmi10-4e" d="M 300 0 
+Q 238 0 238 84 
+Q 241 100 250 139 
+Q 259 178 276 201 
+Q 294 225 319 225 
+Q 931 225 1031 616 
+L 1900 4116 
+Q 1722 4147 1338 4147 
+Q 1275 4147 1275 4231 
+Q 1278 4247 1287 4286 
+Q 1297 4325 1314 4348 
+Q 1331 4372 1356 4372 
+L 2463 4372 
+Q 2509 4372 2522 4331 
+L 3944 947 
+L 4653 3781 
+Q 4666 3850 4666 3878 
+Q 4666 4147 4172 4147 
+Q 4109 4147 4109 4231 
+Q 4131 4313 4143 4342 
+Q 4156 4372 4219 4372 
+L 5588 4372 
+Q 5650 4372 5650 4288 
+Q 5647 4272 5637 4233 
+Q 5628 4194 5611 4170 
+Q 5594 4147 5569 4147 
+Q 4956 4147 4856 3756 
+L 3938 56 
+Q 3916 0 3872 0 
+L 3794 0 
+Q 3750 0 3738 44 
+L 2106 3916 
+L 2094 3956 
+Q 2081 3969 2081 3975 
+L 1234 588 
+Q 1228 572 1225 548 
+Q 1222 525 1216 494 
+Q 1216 328 1359 276 
+Q 1503 225 1716 225 
+Q 1778 225 1778 141 
+Q 1756 53 1740 26 
+Q 1725 0 1672 0 
+L 300 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t17-Cmmi10-4e" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="966.718" y="365" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="65.0" lengthAdjust="spacing">times:</text><text x="950" y="393" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">noise to data</text><rect x="1060" y="300" width="146" height="114" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="1101.64" y="337" font-size="23" fill="#15803d" text-anchor="start" font-weight="700" textLength="41.9" lengthAdjust="spacing">one</text><svg x="1149.73" y="316.028" width="14.628" height="26.7116" viewBox="0 0 14.628 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t18-figure_1">
+  <g id="t18-patch_1">
+   <path d="M 0 26.711625 
+L 14.628 26.711625 
+L 14.628 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t18-text_1">
+   <!-- $\mathbf{x}$ -->
+   <g style="fill: #15803d" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t18-Cmb10-78" d="M 109 0 
+L 109 325 
+Q 628 325 678 384 
+L 1381 1350 
+L 588 2516 
+L 141 2516 
+L 141 2841 
+L 1606 2841 
+L 1606 2516 
+L 1331 2516 
+L 1766 1881 
+L 2181 2463 
+Q 2181 2491 2072 2503 
+Q 1963 2516 1888 2516 
+L 1888 2841 
+L 3156 2841 
+L 3156 2516 
+Q 2638 2516 2584 2456 
+L 1959 1594 
+L 2816 325 
+L 3272 325 
+L 3272 0 
+L 1797 0 
+L 1797 325 
+L 2075 325 
+L 1575 1063 
+L 1081 378 
+Q 1081 356 1193 340 
+Q 1306 325 1381 325 
+L 1381 0 
+L 109 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t18-Cmb10-78" transform="translate(0 0.609375)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="1133" y="365" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">new noise,</text><text x="1133" y="393" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">new answer</text><line x1="842" y1="306" x2="860" y2="340" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><line x1="842" y1="398" x2="860" y2="380" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><line x1="1038" y1="357" x2="1058" y2="357" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-arch)"/><text x="727.915" y="478" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700" textLength="399.2" lengthAdjust="spacing">the answer is gone; noise comes in;</text><svg x="1133.3" y="457.028" width="22.356" height="26.7116" viewBox="0 0 22.356 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t19-figure_1">
+  <g id="t19-patch_1">
+   <path d="M 0 26.711625 
+L 22.356 26.711625 
+L 22.356 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t19-text_1">
+   <!-- $N$ -->
+   <g style="fill: #dc2626" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t19-Cmmi10-4e" d="M 300 0 
+Q 238 0 238 84 
+Q 241 100 250 139 
+Q 259 178 276 201 
+Q 294 225 319 225 
+Q 931 225 1031 616 
+L 1900 4116 
+Q 1722 4147 1338 4147 
+Q 1275 4147 1275 4231 
+Q 1278 4247 1287 4286 
+Q 1297 4325 1314 4348 
+Q 1331 4372 1356 4372 
+L 2463 4372 
+Q 2509 4372 2522 4331 
+L 3944 947 
+L 4653 3781 
+Q 4666 3850 4666 3878 
+Q 4666 4147 4172 4147 
+Q 4109 4147 4109 4231 
+Q 4131 4313 4143 4342 
+Q 4156 4372 4219 4372 
+L 5588 4372 
+Q 5650 4372 5650 4288 
+Q 5647 4272 5637 4233 
+Q 5628 4194 5611 4170 
+Q 5594 4147 5569 4147 
+Q 4956 4147 4856 3756 
+L 3938 56 
+Q 3916 0 3872 0 
+L 3794 0 
+Q 3750 0 3738 44 
+L 2106 3916 
+L 2094 3956 
+Q 2081 3969 2081 3975 
+L 1234 588 
+Q 1228 572 1225 548 
+Q 1222 525 1216 494 
+Q 1216 328 1359 276 
+Q 1503 225 1716 225 
+Q 1778 225 1778 141 
+Q 1756 53 1740 26 
+Q 1725 0 1672 0 
+L 300 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t19-Cmmi10-4e" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="1161.86" y="478" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700" textLength="50.2" lengthAdjust="spacing">calls</text></g></svg>
+```

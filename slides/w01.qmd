@@ -1,0 +1,884 @@
+---
+# 此檔由 bin/publish_slides.py 從投影片正本產生（中文講稿區塊已剝除），請勿直接編輯。正本在 private repo 的 <course>/slides/。
+title: "Why Robots Need Generative Models: Multimodal Data, the Failure of Averaging, and the Anatomy of a Generation Problem"
+subtitle: "Generative AI · Week 1"
+author: "Hung-Shin Lee"
+lang: en
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    slide-number: c/t
+    show-slide-number: all
+    # 目標顯示尺寸：1280×800（16:10），四門課相同（根 CLAUDE.md〈顯示目標〉）。
+    width: 1280
+    height: 800
+    margin: 0.04
+    center: false
+    progress: true
+    transition: none
+    navigation-mode: linear
+    incremental: false
+    # inline SVG 的 fragment：?print-pdf 時整張印在一頁
+    pdf-separate-fragments: false
+    chalkboard:
+      buttons: true
+    html-math-method:
+      method: katex
+      url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
+    # 講稿（notes 區塊）裡的數學只輸出 MathML（照 nlp_llm/slides/w03.qmd；根 CLAUDE.md〈講稿的寫法〉內容的硬規則 1）。
+    include-after-body:
+      - text: |
+          <script>
+          (function () {
+            var items = [];
+            document.querySelectorAll('aside.notes .math').forEach(function (el) {
+              items.push({ el: el, tex: el.textContent, display: el.classList.contains('display') });
+              el.classList.remove('math');
+              el.classList.add('notes-math');
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+              items.forEach(function (it) {
+                katex.render(it.tex, it.el, { displayMode: it.display, output: 'mathml', throwOnError: false });
+              });
+            });
+          })();
+          </script>
+---
+
+## A pillar in the middle of the corridor: left or right?
+
+::: {.ask}
+On three, point with your hand: do you walk around it on the **left**, or on the **right**?
+:::
+
+{{< include assets/w01/corridor-scene.inline.qmd >}}
+
+::: {.footer}
+The example, 1 of 3
+:::
+
+## Count it: one number for the whole class
+
+::: {.ask}
+One number for everyone, scored by the average squared distance. Which number wins?
+:::
+
+{{< include assets/w01/corridor-count.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+**4,000 people, the same split.** Does the best number move away from the pillar? [No: it is still $-0.075$ m. The scoring rule decides, not the head count.]{.fragment fragment-index=4}
+:::
+
+::: {.small .fragment fragment-index=5}
+Or no number at all: **pick one person and copy them.** Always a way that somebody chose. What it costs: today's second question.
+:::
+
+::: {.fragment fragment-index=6}
+::: {.firstpic}
+**Think of it this way first:** one answer, scored by squared distance, lands exactly in the middle of the two ways. p17 corrects this.
+:::
+:::
+
+::: {.footer}
+The example, 2 of 3 · 40 people, 23 and 17, a step of 0.5 m: made up · scores: corridor-data.json
+:::
+
+## Swap the words: the corridor becomes a robot arm
+
+| in the corridor | on the robot arm | its name |
+|:---|:---|:---|
+| you | the demonstrator (here, a scripted expert) | a demonstration |
+| the pillar | a short post in the arm's way | |
+| what you see: a pillar straight ahead | the 10 numbers the arm reads | observation $\mathbf{o}$ |
+| your step sideways | the joint angles the arm is told to reach | action $\mathbf{a}$ |
+| everyone's answers | all the demonstrations | $p_{\text{data}}(\mathbf{a} \mid \mathbf{o})$ |
+| the one number closest to everyone | the best single answer under squared error | $\mathbb{E}[\mathbf{a} \mid \mathbf{o}]$ |
+| pick one person and copy them | draw one sample | sampling from $p(\mathbf{a} \mid \mathbf{o})$ |
+| the draw | random noise | random source $\boldsymbol{\epsilon}$ |
+| why each person chose that side | a coin the expert tossed | an unobserved variable |
+
+::: {.small}
+**Not alike:** one step, not the whole path (week 2) · picking a person is free; a model has to *make* its sample, against a deadline (why 2) · the class splits because something is missing from the picture (why 3)
+:::
+
+::: {.footer}
+The example, 3 of 3 · the arm: a simulated SO-101, the same one all semester
+:::
+
+## The arm at the fork: two groups, and nothing between
+
+{{< include assets/w01/arm-fork.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+The average of the demonstrations is **7% of a side step**: almost straight ahead. No demonstration is there.
+:::
+
+::: {.footer}
+200 runs of a scripted expert, simulated SO-101 · w01-data.json (arm) · the left panel is a schematic
+:::
+
+# When one situation has two right answers, what should a model give back? {.section-title}
+
+## Where we are: week 1 of 14
+
+![](assets/w01/course-map.svg){.nostretch width="100%"}
+
+::: {.small}
+Fourteen lecture weeks. Week 2 is a lab: the arm and its first policy move into your own notebook. The midterm and the final are written topic analyses, not exams.
+:::
+
+## Today's route: two halves, six stops, three whys
+
+{{< include assets/w01/route.inline.qmd >}}
+
+::: {.small}
+Blue and numbered: the **three whys**, the part to take home. Grey: know that it exists, and where to find it. A slide tagged **Advanced** goes one level deeper; no why depends on it, and I skip those slides in class.
+:::
+
+::: {.footer}
+why 1: p11–p18 · half-time: p28 · why 2: p32–p42 · why 3: p43–p49 · votes: p15, p35, p37, p45
+:::
+
+## What you should be able to say by the end of today
+
+**The three whys**
+
+1. What a model learns when it returns **one answer**, is trained with squared error, and sees two right actions for the same observation — and whether a larger network or more data changes that
+2. What drawing a sample **costs** beyond one pass of regression, and how to check that a policy is in time: the two sides of $T_{\text{gen}} < H_e / f_c$
+3. On what grounds a generative policy can be called **better**: who judges a sample, and why it must be compared with a well-tuned regression baseline
+
+**Know that it exists, and where**
+
+4. The six cells of the **generation budget**, and how four families of models turn a random source into data
+5. Five questions to ask of any paper on a generative policy — and three failures to tell apart: averaging, two draws that disagree, being too slow
+
+## Notation for today
+
+| symbol | what it stands for |
+|:---|:---|
+| $\mathbf{x}$ | what is generated. Today: an action, or a short stretch of actions |
+| $\mathbf{c}$ | the condition: what the model is given |
+| $\mathbf{o}$, $\mathbf{a}$ | on the robot: the observation, the action |
+| $\boldsymbol{\epsilon}$ | the random source: fresh noise for every draw |
+| $N$ | how many times one draw calls the network |
+| $T_{\text{gen}}$ | how long one draw takes: a measured time |
+| $H$, $H_e$ | a chunk holds $H$ actions; the robot executes the first $H_e$ of them |
+| $f_c$ | the control frequency: actions per second |
+
+::: {.small}
+Bold letters are vectors. Nothing to memorise now: each symbol is introduced again on the slide where it is first used.
+:::
+
+# Why 1: When one situation has two right actions, why does a model trained to give one answer return an action that nobody demonstrated? {.section-title}
+
+## Before Demo 1: turn the corridor into data, and fit one answer to it
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Why** | The corridor was forty hands and one number. Does a trained network do the same thing? We check on data that we control completely. |
+| **What runs** | A forked road, as thousands of points. One small network, trained here in a few seconds. It gives one answer for every place on the road, and it is scored by squared error. |
+| **Watch for** | After the fork: where does the network's line go? |
+:::
+
+::: {.footer}
+Demo 1 · a forked road in two dimensions · PyTorch on the CPU
+:::
+
+## Demo 1: how it runs
+
+{{< include assets/w01/demo1-flow.inline.qmd >}}
+
+::: {.small}
+The training is live. The line it draws is the prediction you are about to make.
+:::
+
+::: {.footer}
+Demo 1 · how it runs
+:::
+
+## Live: one answer for every place on the forked road
+
+::: {.ask}
+Draw it first. After the fork, where will the network's one answer go?
+:::
+
+{{< include assets/w01/toy-regression.inline.qmd >}}
+
+::: {.footer}
+Demo 1 · measured: 1,153 parameters, 4,000 training steps, one seed · w01-data.json (toy)
+:::
+
+## Vote: “a network ten times larger will stop answering in the middle”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Ten times the parameters, and the answer is still in the middle.
+:::
+
+::: {.fragment}
+At $c = 0.8$, where the data sit at $\pm 0.8$:
+
+| | parameters | its answer | data within 0.1 of its answer | error on held-out data |
+|:---|---:|---:|---:|---:|
+| the small network | 1,153 | 0.006 | 0% (of 997 points) | 0.1695 |
+| ten times larger | 11,661 | 0.007 | 0% | 0.1694 |
+| the best that any single answer can do | | 0 | | 0.1692 |
+:::
+
+::: {.footer}
+Why 1 · w01-data.json (toy): synthetic data, one seed, this laptop's CPU
+:::
+
+## Why the average: split the error in two
+
+Any model $f$ gives one answer for each condition $\mathbf{c}$. Write $\boldsymbol{\mu}(\mathbf{c}) = \mathbb{E}[\mathbf{x} \mid \mathbf{c}]$ for the average of the right answers at $\mathbf{c}$.
+
+$$
+\mathbb{E}\,\|\mathbf{x} - f(\mathbf{c})\|^2 \;=\; \underbrace{\mathbb{E}\,\|\mathbf{x} - \boldsymbol{\mu}(\mathbf{c})\|^2}_{\text{the answers, around their own average}} \;+\; \underbrace{\mathbb{E}\,\|\boldsymbol{\mu}(\mathbf{c}) - f(\mathbf{c})\|^2}_{\text{the model, away from that average}}
+$$
+
+::: {.incremental}
+- There is no cross term: around their own average, the answers cancel out
+- The first part does not contain $f$. No model can change it
+- The second part is zero when $f = \boldsymbol{\mu}$. So the best single answer is the average: $f^\star(\mathbf{c}) = \mathbb{E}[\mathbf{x} \mid \mathbf{c}]$
+:::
+
+::: {.claim .fragment}
+Not in this line: **the size of the network**, and **the amount of data**.
+:::
+
+::: {.footer}
+Why 1 · one of the two derivations to be able to explain step by step
+:::
+
+## The same line, with the corridor's numbers
+
+$$
+f^\star \;=\; \tfrac{23}{40} \times (-0.5) \;+\; \tfrac{17}{40} \times (+0.5) \;=\; -0.075 \qquad\text{and nobody answered } -0.075
+$$
+
+| left : right | 40 : 0 | 30 : 10 | 23 : 17 | 20 : 20 | 0 : 40 |
+|:---|---:|---:|---:|---:|---:|
+| the best single answer (m) | $-0.5$ | $-0.25$ | $-0.075$ | $0$ | $+0.5$ |
+
+::: {.incremental}
+- It is a **weighted** average. It leans toward the larger group, and it is exactly in the middle only at 20 : 20
+- When everyone agrees, the average *is* somebody's answer, and one answer is exactly right
+- So one answer fails only at an observation that really has two groups of answers. On the forked road: only after the fork
+:::
+
+::: {.footer}
+Corrects the box on p3 · corridor-data.json
+:::
+
+## With absolute error, the best single answer is the median {.advanced}
+
+- Score by plain distance instead of squared distance (an **L1** loss): the best single answer becomes the **median**
+- 23 left, 17 right: the median is *left*, on the larger group. That helps
+- Exactly half and half: every value between the two groups scores the same. Five trained networks answered between $-0.02$ and $0.01$ at $c = 0.8$: still the middle
+- Either way, the smaller group's way is gone
+- Squared error is the log-likelihood of **one Gaussian peak**, $p_\theta(\mathbf{x} \mid \mathbf{c}) = \mathcal{N}(f_\theta(\mathbf{c}), \sigma^2 \mathbf{I})$; absolute error, of one Laplace peak. Regression is already a generative model, with one peak
+
+::: {.footer}
+Advanced · five seeds: w01-data.json (toy)
+:::
+
+# What does a model look like if it keeps every way, not just one? {.section-title}
+
+## The parts of a generation problem
+
+| part | symbol | on the arm | in speech synthesis |
+|:---|:---|:---|:---|
+| what is generated | $\mathbf{x} \sim p_{\text{data}}(\mathbf{x} \mid \mathbf{c})$ | an action, or a short stretch of actions | a stretch of spectrogram |
+| the condition | $\mathbf{c}$ | what the arm observes | the text, and a reference voice |
+| the model | $p_\theta(\mathbf{x} \mid \mathbf{c})$ | the policy | the acoustic model |
+| the random source | $\boldsymbol{\epsilon}$ | noise | noise |
+
+- Two things you can ask of a model. **Sample**: given $\mathbf{c}$, hand me one $\mathbf{x}$. **Likelihood**: given an $\mathbf{x}$, tell me how probable it is. Most families make only one of the two cheap. A policy needs only the first
+- Regression fits in this table too: it is a generative model with a single peak
+
+::: {.firstpic}
+**Think of it this way first:** a generative model is a machine that turns noise into data. p30 corrects this.
+:::
+
+## Training and use are two different pictures
+
+{{< include assets/w01/arch.inline.qmd >}}
+
+::: {.footer}
+Schematic · the sampler row: what diffusion and flow matching look like (weeks 5 to 7)
+:::
+
+## The same road: two models that try to keep both ways
+
+::: {.ask}
+Predict for the second model: where will its draws land?
+:::
+
+{{< include assets/w01/toy-two-models.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+A draw lands on a way that somebody took — **mostly**: 1.4% fell between.
+:::
+
+::: {.footer}
+Demo 1, second half: stored from the same run · w01-data.json (toy): synthetic data, one run each
+:::
+
+## One peak, two groups: the direction of the KL {.advanced}
+
+$$
+\arg\max_\theta\; \mathbb{E}_{p_{\text{data}}}\big[\log p_\theta(\mathbf{x})\big] \;=\; \arg\min_\theta\; D_{\mathrm{KL}}\big(p_{\text{data}} \,\|\, p_\theta\big)
+$$
+
+{{< include assets/w01/one-peak.inline.qmd >}}
+
+::: {.small}
+Maximum likelihood minimises this Kullback–Leibler (KL) divergence. It punishes a model wherever the data are and the model is not. A model with one peak has to cover both groups, so it stands in the middle and grows wide.
+:::
+
+::: {.footer}
+Advanced · computed from the toy data's definition
+:::
+
+## Mixture density network: guess the number of peaks, then hope {.advanced}
+
+$$
+p_\theta(\mathbf{x} \mid \mathbf{c}) \;=\; \sum_{j=1}^{J} \pi_j(\mathbf{c})\; \mathcal{N}\!\big(\mathbf{x};\; \boldsymbol{\mu}_j(\mathbf{c}),\; \sigma_j^2(\mathbf{c})\,\mathbf{I}\big)
+$$
+
+| on the forked road | test NLL (negative log-likelihood; lower is better) | what it found |
+|:---|---:|:---|
+| $J = 1$ | $-0.54$ | one peak, in the middle |
+| $J = 2$, seeds 1 and 4 | $-1.24$ | both ways |
+| $J = 2$, seeds 0, 2 and 3 | $-0.54$ | collapsed to one peak |
+| $J = 3$, one run | $-1.23$ | both ways |
+
+- Bishop (1994): the abstract is today's argument, and its example is the inverse kinematics of a robot arm
+- You must guess $J$. Training does not always find the groups. It gets harder in high dimensions. That is the reason for weeks 3 to 7
+
+::: {.footer}
+Advanced · w01-data.json (toy) · Bishop, *Mixture Density Networks*, 1994
+:::
+
+# Does this happen only to actions? Listen to one sentence, made two ways {.section-title}
+
+## One sentence, two machines: predict before you listen
+
+::: {.gen}
+Mister Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.
+:::
+
+- **Machine A** gives **one answer**: every slice of the spectrogram is regressed
+- **Machine B** makes **a draw**: the spectrogram is sampled, starting from noise
+
+::: {.ask}
+Predict two things. What will machine A's voice sound like? Will three draws from machine B be the same?
+:::
+
+::: {.fragment}
+:::: {.columns}
+::: {.column width="48%"}
+::: {.audio-label}
+A person reading it
+:::
+
+```{=html}
+<audio controls preload="none" src="assets/w01/speech-real.m4a"></audio>
+```
+
+::: {.audio-label}
+Machine A: one regressed answer
+:::
+
+```{=html}
+<audio controls preload="none" src="assets/w01/speech-regressed.m4a"></audio>
+```
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+::: {.audio-label}
+Machine B: draws 1, 2 and 3
+:::
+
+```{=html}
+<audio controls preload="none" src="assets/w01/speech-draw-1.m4a"></audio>
+<audio controls preload="none" src="assets/w01/speech-draw-2.m4a"></audio>
+<audio controls preload="none" src="assets/w01/speech-draw-3.m4a"></audio>
+```
+:::
+::::
+:::
+
+::: {.footer}
+Demo 2 (stored audio) · A: SpeechT5 · B: F5-TTS · sentence: LibriSpeech, CC BY 4.0
+:::
+
+## What was measured, and where the comparison stops
+
+| fine detail at 2 to 6 kHz, as a share of the human recording | run 1 | run 2 | run 3 |
+|:---|---:|---:|---:|
+| machine A: one regressed answer | 63.6% | 68.7% | 65.3% |
+| machine B: a draw | 100.4% | 102.1% | 93.5% |
+
+- Machine B's three draws: median pitch 118, 120 and 124 Hz; longest pause 0.27, 0.39 and 0.36 s. One text, three readings
+- The corridor again: *which side* has become *how to say it*. One regressed answer is an average of many ways to say it
+- **Where it stops being alike:** people say the same sentence at different lengths, so even "average each slice" needs an alignment first. A chunk of actions has a fixed length. Speech does not
+
+::: {.footer}
+One sentence, measured on this laptop, 8 Nov 2026: a reference, not a benchmark · w01-data.json
+:::
+
+## Half-time: three stops answered, three to go
+
+![](assets/w01/half-time.svg){.nostretch width="100%"}
+
+::: {.small}
+So far: what comes **out** — one answer, or a draw. From here: what a draw **costs**, and how we know that it is better.
+:::
+
+::: {.footer}
+route: p8 · first half: p11–p27 · second half: p29–p49
+:::
+
+# How does a model get from random noise to data, and which step is the expensive one? {.section-title}
+
+## Four families, one difference: the path from noise to data
+
+| family | the path, in one sentence | the expensive step | in this course |
+|:---|:---|:---|:---|
+| VAE, GAN | one step: a decoder turns a code $\mathbf{z}$ straight into $\mathbf{x}$ | training | VAE: week 3 |
+| autoregressive | one piece after another; $N$ is the number of tokens | the length of the sequence | week 4 |
+| diffusion, flow matching | from noise to data, a little at a time; $N$ is the number of steps | the number of steps | weeks 5 to 7 |
+| energy-based | learn a landscape; sampling walks downhill on it | training | no week of its own |
+
+- VAE: variational autoencoder. GAN: generative adversarial network
+- **Corrects p20:** a generative model also listens to a **condition**; and not every family starts from a block of noise. An autoregressive model draws one token at a time
+- Who uses the samples: a **policy** (weeks 8 to 11), and signals that play out in time — **sound** (week 12), **video and world models** (week 13)
+
+::: {.footer}
+A table of contents: weeks 3 to 7 open one row each · corrects the box on p20
+:::
+
+## GANs, normalizing flows, energy-based models: not replaced {.advanced}
+
+- Diffusion did not retire the other families. One recent paper for each:
+  - a modern GAN baseline (Huang et al., NeurIPS 2024)
+  - normalizing flows as capable generative models (Zhai et al., ICML 2025)
+  - Equilibrium Matching, an energy-style model (Wang & Du, arXiv 2025)
+- The GAN's second network, the discriminator, lives on inside other parts: tokenizers (weeks 4 and 13) and distillation (week 10)
+- Normalizing flows are the ancestor of flow matching (week 7); the score of week 5 is the gradient of an energy
+
+::: {.small}
+For these three papers, this course has read the abstracts only.
+:::
+
+::: {.footer}
+Advanced · full references on the Sources slides
+:::
+
+# Why 2: Why does drawing a sample cost something that regression does not? {.section-title}
+
+## Before Demo 3: one fork, fifty draws, one stopwatch
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Why** | On the toy road, a draw kept both ways. On the arm, two things are still unknown: what happens when you draw **again**, and how long one draw **takes**. |
+| **What runs** | A small generative policy for the arm, trained before class. Today it is a black box; week 8 opens it. The arm is held at the fork. The policy is called 50 times on that one observation, and every call is timed. |
+| **Watch for** | Where the 50 answers head. How many milliseconds one call takes. Each comes after a vote. |
+:::
+
+::: {.footer}
+Demo 3 · simulated SO-101 · MuJoCo and PyTorch on the CPU
+:::
+
+## Demo 3: how it runs
+
+{{< include assets/w01/demo3-flow.inline.qmd >}}
+
+::: {.small}
+A **chunk** is a short stretch of future actions, made in one go. Here: 16 actions.
+:::
+
+::: {.footer}
+Demo 3 · how it runs
+:::
+
+## Vote: “ask the sampler twice at the same fork: nine times out of ten it picks the same side”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** About **half** the time, the two draws disagree: $2 \times 0.42 \times 0.58 = 0.49$.
+:::
+
+::: {.fragment}
+{{< include assets/w01/fork-samples.inline.qmd >}}
+:::
+
+::: {.footer}
+Why 2 · w01-data.json (arm): 200 draws at one fork observation
+:::
+
+## Live: fifty draws at the same fork
+
+| | head left | head right |
+|:---|---:|---:|
+| 200 draws, before class | 84 | 116 |
+| 50 draws, now | | |
+
+- Each draw starts from new noise. The observation is the same every time
+- The same arithmetic in the corridor: pick two people, and they disagree with probability $2 \times 0.575 \times 0.425 = 0.49$
+- Keeping one chunk consistent with the next is a topic of its own: weeks 9 and 10
+
+::: {.footer}
+Demo 3 · today's 50 draws will not match the 200 exactly
+:::
+
+## Vote: “sampling needs several network calls per action, so it is too slow for real-time control”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends** — on how large the network is, and on how long the deadline is.
+:::
+
+::: {.fragment}
+{{< include assets/w01/tgen.inline.qmd >}}
+:::
+
+::: {.footer}
+Why 2 · our arm: w01-data.json (arm) · the 7B model: Kim et al., RSS 2025, Table II
+:::
+
+## At a glance: what one draw costs, in six cells (the generation budget)
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **The question** | On a robot a sample is not looked at. It is **executed**, and execution has a deadline. What does one draw cost, and is it in time? |
+| **The idea** | Six cells for every method. Three about the model: what it generates, what it is given, which path it takes. Three about the user: how long a draw takes, how long the result lasts, who judges it. |
+| **What it added** | One inequality to check every week: the new draw must be finished before the old one runs out. |
+| **What it leaves open** | The two sides of the inequality (p39), two rows measured on our arm (p40), how many steps fit (p41). "Who judges" is why 3. |
+| **Its name** | The **generation budget**: this course's own bookkeeping, not a term from the literature. One new row every week. |
+:::
+
+::: {.footer}
+Handed out today, filled in every week
+:::
+
+## A chunk, and its deadline
+
+{{< include assets/w01/chunk-deadline.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+$$
+T_{\text{gen}} \;\approx\; T_{\text{enc}} + N \cdot T_{\text{net}} \;<\; \frac{H_e}{f_c}
+$$
+
+::: {.small}
+Left: the model and the hardware, **measured**. Right: the task and the controller, **designed**. Both sides are in seconds.
+:::
+:::
+
+::: {.footer}
+Why 2 · $T_{\text{enc}}$: read the condition, once · $T_{\text{net}}$: one network call · regression: $N = 1$
+:::
+
+## Two rows of the budget, measured on the arm
+
+| | generates | is given | path | time $T_{\text{gen}}$ | lasts | judged by |
+|:---|:---|:---|:---|:---|:---|:---|
+| regression | one action: 6 numbers | 10 numbers; no encoder | one call, $N = 1$; no draw | 0.026 / 0.15 / 1.6 ms | one step: deadline 20 ms | a success test fixed in advance, many runs |
+| sampler | a chunk: $16 \times 6$ numbers | the same | $N = 8$ steps from noise | 0.27 / 1.8 / 14 ms | $H = 16$ covers 320 ms; $H_e = 8$: deadline 160 ms | the same |
+
+::: {.small}
+Times are medians on three machines: this laptop / a free Colab CPU / a virtual machine (VM) on this laptop. Today, on this laptop: ______ ms.
+:::
+
+::: {.incremental}
+- The sampler is about **10 times slower** than regression: 10.4, 11.9 and 9.0 times
+- It still has room: 590, 90 and 11 times faster than its deadline
+:::
+
+::: {.footer}
+Why 2 · w01-data.json (arm): CPU, 2 threads, 26 Dec 2026 · today's number: Demo 3
+:::
+
+## Work it out: how many steps fit before the deadline?
+
+::: {.ask}
+The deadline stays at 160 ms. One call of the network takes $T_{\text{net}} = T_{\text{gen}} / 8$. How large can $N$ be?
+:::
+
+::: {.fragment}
+| | this laptop | Colab | the virtual machine |
+|:---|---:|---:|---:|
+| one call, $T_{\text{net}}$ | 0.034 ms | 0.22 ms | 1.8 ms |
+| the largest $N$ that still fits | about 4,700 | about 720 | 89 |
+:::
+
+::: {.incremental}
+- Same model, same task, another machine: from 4,700 steps down to 89. The left side of the inequality belongs to the hardware
+- Another network: the 7-billion-parameter model needs 1.9 s for one draw. The inequality is the same; the answer is not
+:::
+
+::: {.small .fragment}
+For later: the $N$ steps of a draw tick on a clock of their own, not the robot's. Eight steps of generation, and the world has moved less than one control step. Week 5 gives the two clocks their names.
+:::
+
+::: {.footer}
+Why 2 · w01-data.json (arm)
+:::
+
+## On a shared machine, read the worst case, not the median {.advanced}
+
+| $N = 32$ steps, one draw | median | slowest call |
+|:---|---:|---:|
+| this laptop | 1.0 ms | 1.1 ms |
+| a free Colab CPU | 7.6 ms | 134 ms |
+
+- The inequality has to hold for the **slowest** call, not for the typical one
+- On a machine that you share with others, one slow call is enough to miss a deadline
+
+::: {.footer}
+Advanced · w01-data.json (arm)
+:::
+
+# Why 3: Before we call a generative policy better, why do we have to compare it with a well-tuned regression baseline? {.section-title}
+
+## The argument so far, in three lines
+
+1. Demonstrations can hold two right ways for the same observation
+2. One answer, scored by squared error, averages them
+3. A draw does not
+
+::: {.firstpic}
+**Think of it this way first:** so generative policies beat regression *because* demonstrations have several modes. p46 corrects this.
+:::
+
+- The last cell of the budget: **who judges a sample?** On a robot, the test is not "does it look right". It is "does the task succeed"
+
+::: {.footer}
+The motivation given for Diffusion Policy (Chi et al., RSS 2023)
+:::
+
+## Vote: “replace a flow policy's sample by the average of 64 of its samples: it loses only a few points of success”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True** — on these three benchmarks.
+:::
+
+::: {.fragment}
+| success rate | one sample | the average of 64 samples | lost |
+|:---|---:|---:|---:|
+| Push-T | 0.97 | 0.95 | 0.02 |
+| Kitchen | 0.99 | 0.97 | 0.02 |
+| Tool-Hang | 0.80 | 0.76 | 0.04 |
+
+- At our arm's fork the draws form two separate groups, with 1% between. Their average is where no draw is
+- Averaging does no harm only where there were never two groups
+:::
+
+::: {.footer}
+Why 3 · Pan et al., ICLR 2026 (arXiv:2512.01809, version 3), Table 1
+:::
+
+## Who judges a sample, and against what?
+
+- A sample is good if **the task succeeds**: many runs, and a test for success that was fixed in advance
+- "Better" means: it beats **a well-tuned regression baseline** on that task
+- Regression is not out of date. Give one large robot model a regression head, then a diffusion head: on a standard benchmark you cannot tell the two apart (Kim et al., RSS 2025)
+- That paper's own caveat: its demonstrations hold one strategy per task
+
+::: {.claim .fragment}
+"Two modes" is why these policies were **proposed**. Whether it is why they **win** has to be tested, against regression.
+:::
+
+::: {.footer}
+Corrects the box on p44 · the numbers behind the third line: week 11
+:::
+
+## Five questions for any paper on a generative model
+
+1. Was it compared with a **well-tuned simple baseline**? On robots: regression with action chunking
+2. Does the gain come from the **generative modeling**, or from something else: chunking, more data, the encoder, normalisation, training time?
+3. How many **network calls** and how much **wall-clock time**, on what hardware?
+4. Does the evaluation measure "looks right" or "gets the task done"? How many trials, and how wide is the interval?
+5. Is the sample **new**, or memorised?
+
+::: {.claim .fragment}
+Question 2, asked of this whole field: is "two modes" really the reason? **Still open.** Back in week 9.
+:::
+
+::: {.footer}
+Handed out today, used every week
+:::
+
+## Three papers, three answers to question 2 {.advanced}
+
+| | what it claims | how far this course has read |
+|:---|:---|:---|
+| Pan et al., ICLR 2026 | with architectures matched on 28 behaviour-cloning benchmarks, the advantage does not come from capturing several modes; it credits noise injected during training, plus supervised iterative computation | the paper, up to §3.2 and its tables |
+| He et al., 2025 (a preprint) | with little data, a diffusion policy behaves much like a lookup table | the abstract |
+| Jia et al., 2026 (MARS Policy; a preprint, not peer-reviewed) | several modes matter only at a few decision points; its example is a 2-D navigation around an obstacle | the abstract and the introduction |
+
+::: {.small}
+This course's position: the debate is not settled. Our arm's task was built to have two groups; those benchmarks, it seems, were not.
+:::
+
+::: {.footer}
+Advanced · the debate itself: week 9
+:::
+
+## High likelihood, good samples, a task done: three different things {.advanced}
+
+- Mix a good model with pure noise, 1 part to 99. Then 99% of the samples are noise — and the log-likelihood falls by at most $\log 100 \approx 4.61$ nats, while models differ by thousands of nats on small images (Theis et al., 2015)
+- A likelihood model can give *higher* likelihood to data from outside its training distribution (Nalisnick et al., ICLR 2019)
+- The third thing belongs to the robot: does the task succeed? Week 14
+
+::: {.footer}
+Advanced · Theis, van den Oord & Bethge, arXiv:1511.01844 · Nalisnick et al., arXiv:1810.09136
+:::
+
+# Where this goes {.section-title}
+
+## The three whys, asked again
+
+::: {.ask}
+Pick one. Tell the person next to you why: in your own words, in English, without a formula. Then check.
+:::
+
+**1** · When one situation has two right actions, why does a model trained to give one answer return an action that nobody demonstrated?
+
+::: {.small .fragment}
+Under squared error, the best single answer is the average of all the demonstrations. The average of two ways is neither way. That comes from the scoring rule, not from the size of the network (p15–p17).
+:::
+
+**2** · Why does drawing a sample cost something that regression does not?
+
+::: {.small .fragment}
+A sample starts from random noise and is shaped into an action step by step. Every step is one call to the network, so sampling takes time, and two samples need not agree. The new chunk has to be ready before the old one runs out (p35, p39–p41).
+:::
+
+**3** · Before we call a generative policy better, why do we have to compare it with a well-tuned regression baseline?
+
+::: {.small .fragment}
+A sample is good if the task succeeds. A generative policy is better only if it beats a well-tuned regression baseline on that task. On some benchmarks, regression in a single pass does just as well (p45, p46).
+:::
+
+::: {.footer}
+The same three questions as on p8
+:::
+
+## The opening question, answered stop by stop
+
+| stop | in one line |
+|:---|:---|
+| 1 · why one answer fails | Under squared error, the best single answer is the average; the average of two ways is neither way |
+| 2 · the parts | A generative model keeps the whole distribution and draws from it; it needs a random source |
+| 3 · in sound | You can hear it: the regressed voice is dull, and three draws differ |
+| 4 · four families | They differ in the path from noise to data, and in which step is expensive |
+| 5 · what a draw costs | Time, and agreement between draws: check $T_{\text{gen}} < H_e / f_c$ with measured numbers |
+| 6 · how we know it is better | The task decides, against a well-tuned regression baseline |
+
+::: {.small}
+**Three failures to tell apart:** moving *between* two ways (averaging) · left, then right (two draws that disagree) · stopping to wait (too slow for the deadline)
+:::
+
+::: {.footer}
+The opening question: p6
+:::
+
+## The budget after week 1, and what this course is not
+
+| on this laptop | path | one draw | deadline |
+|:---|:---|---:|---:|
+| regression | one call | 0.026 ms | 20 ms |
+| sampler | 8 steps from noise | 0.27 ms | 160 ms |
+
+- One new row every week. From next week, the rows are your own measurements
+- **Not this course:** *Predictive AI*, taught in the same semester, asks for a **summary** of a distribution — a point, an interval. This course asks for **one sample that you can execute**
+
+::: {.footer}
+w01-data.json (arm) · the full six cells: p40
+:::
+
+## Next week is a lab: bring a laptop
+
+- Everything on the screen today was run by me. Next week it runs in **your** notebook
+- Bring a laptop and its charger. Check that your university Google account opens Colab. There is nothing to install
+
+::: {.claim}
+Put a one-answer policy on the arm, in a closed loop. **Does it really hit the post?**
+:::
+
+::: {.footer}
+Week 2 · platform lab
+:::
+
+## Sources (1 of 2)
+
+::: {.small}
+**Why one answer fails**
+
+- Bishop, *Mixture Density Networks*, Neural Computing Research Group Report NCRG/94/004, Aston University, 1994 (a technical report)
+- Mathieu, Couprie & LeCun, *Deep Multi-Scale Video Prediction Beyond Mean Square Error*, arXiv:1511.05440, 2015
+- Florence et al., *Implicit Behavioral Cloning*, CoRL 2021 (arXiv:2109.00137)
+
+**Generative policies, and whether several modes are the reason**
+
+- Chi et al., *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion*, RSS 2023 (arXiv:2303.04137)
+- Pan et al., *Much Ado About Noising: Dispelling the Myths of Generative Robotic Control*, ICLR 2026 (arXiv:2512.01809, version 3). **If you read one paper this week, read this one**, with the five questions in hand
+- He et al., *Demystifying Diffusion Policies: Action Memorization and Simple Lookup Table Alternatives*, arXiv:2505.05787, 2025 (a preprint)
+- Jia et al., *MARS Policy: Multimodality Only When It Matters*, arXiv:2605.29766, 2026 (a preprint, not peer-reviewed)
+- Kim et al., *Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success* (OpenVLA-OFT), RSS 2025 (arXiv:2502.19645)
+- Liu et al., *Bidirectional Decoding: Improving Action Chunking via Guided Test-Time Sampling*, arXiv:2408.17355, 2024
+- Ross, Gordon & Bagnell, *A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning*, AISTATS 2011 (arXiv:1011.0686)
+:::
+
+## Sources (2 of 2)
+
+::: {.small}
+**Textbooks and background**
+
+- Prince, *Understanding Deep Learning*: the chapter on unsupervised learning · Bishop & Bishop, *Deep Learning: Foundations and Concepts*: the section on mixture density networks · Murphy, *Probabilistic Machine Learning: Advanced Topics*: the introduction to Part IV
+- Capuano et al., *Robot Learning: A Tutorial*, arXiv:2510.12403 (a long tutorial, not peer-reviewed)
+
+**Advanced slides**
+
+- Theis, van den Oord & Bethge, *A Note on the Evaluation of Generative Models*, arXiv:1511.01844, 2015
+- Nalisnick et al., *Do Deep Generative Models Know What They Don't Know?*, ICLR 2019 (arXiv:1810.09136)
+- Huang et al., *The GAN is dead; long live the GAN! A Modern GAN Baseline*, NeurIPS 2024 (arXiv:2501.05441) · Zhai et al., *Normalizing Flows are Capable Generative Models*, ICML 2025 (arXiv:2412.06329) · Wang & Du, *Equilibrium Matching*, arXiv:2510.02300, 2025
+
+**The speech example**
+
+- Ao et al., *SpeechT5: Unified-Modal Encoder-Decoder Pre-Training for Spoken Language Processing*, ACL 2022 (arXiv:2110.07205): machine A
+- Chen et al., *F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching*, ACL 2025 (arXiv:2410.06885): machine B
+- Sentence and human recording: LibriSpeech dev-clean, utterance 1272-128104-0000 (Panayotov et al., ICASSP 2015), CC BY 4.0
+:::
+
+## Acronyms in this deck, G–V
+
+| | |
+|:----|:----------------|
+| GAN | generative adversarial network (p30) |
+| KL | Kullback–Leibler divergence (p23) |
+| L1 | absolute-error loss: the sum of absolute differences (p18) |
+| NLL | negative log-likelihood (p24) |
+| VAE | variational autoencoder (p30) |
+| VM | virtual machine (p40) |

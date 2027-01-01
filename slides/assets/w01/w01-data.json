@@ -1,0 +1,344 @@
+{
+ "note": "W1 deck numbers. Sources: prep/runs/m5max-2027-01-01/w01-check.json (toy, corridor), prep/runs/*/preflight.json (arm task, 2026-12-26), and two tables read in the papers. Replace with rehearsal numbers once the demos are built.",
+ "toy": {
+  "source": "w01-check.json B_toy (synthetic data, one seed, demo laptop CPU, 2027-01-01)",
+  "noise_std": 0.05,
+  "n_test_near_c_0p8": 997,
+  "small": {
+   "params": 1153,
+   "pred_at_c": {
+    "-0.5": 0.0122,
+    "0.4": 0.0085,
+    "0.8": 0.0064
+   },
+   "val_mse": 0.1695,
+   "data_within_0p1_of_pred_at_0p8": 0.0
+  },
+  "ten_x": {
+   "params": 11661,
+   "params_ratio": 10.11,
+   "pred_at_c": {
+    "-0.5": 0.0059,
+    "0.4": 0.0081,
+    "0.8": 0.0069
+   },
+   "val_mse": 0.1694,
+   "data_within_0p1_of_pred_at_0p8": 0.0
+  },
+  "val_mse_if_conditional_mean_everywhere": 0.1692,
+  "l1_pred_at_0p8_by_seed": {
+   "0": 0.002,
+   "1": 0.003,
+   "2": 0.002,
+   "3": 0.012,
+   "4": -0.022
+  },
+  "mixture_J2_by_seed": {
+   "0": {
+    "test_nll": -0.537,
+    "pi_at_0p8": [
+     0.0,
+     1.0
+    ],
+    "mu_at_0p8": [
+     0.003,
+     0.02
+    ],
+    "found_two_groups": false
+   },
+   "1": {
+    "test_nll": -1.242,
+    "pi_at_0p8": [
+     0.494,
+     0.506
+    ],
+    "mu_at_0p8": [
+     0.791,
+     -0.8
+    ],
+    "found_two_groups": true
+   },
+   "2": {
+    "test_nll": -0.542,
+    "pi_at_0p8": [
+     0.0,
+     1.0
+    ],
+    "mu_at_0p8": [
+     0.115,
+     -0.023
+    ],
+    "found_two_groups": false
+   },
+   "3": {
+    "test_nll": -0.538,
+    "pi_at_0p8": [
+     1.0,
+     0.0
+    ],
+    "mu_at_0p8": [
+     0.048,
+     -0.223
+    ],
+    "found_two_groups": false
+   },
+   "4": {
+    "test_nll": -1.242,
+    "pi_at_0p8": [
+     0.49,
+     0.51
+    ],
+    "mu_at_0p8": [
+     -0.802,
+     0.806
+    ],
+    "found_two_groups": true
+   }
+  },
+  "mixture_J2_seeds_that_found_two": 2,
+  "mixture_nll": {
+   "J=1": -0.536,
+   "J=2": -0.537,
+   "J=3": -1.232
+  },
+  "flow_8_steps_at_c_0p8": {
+   "n": 2000,
+   "near_minus": 0.4525,
+   "near_plus": 0.516,
+   "between": 0.014499999582767487,
+   "elsewhere": 0.017
+  },
+  "fifty_draws": {
+   "left": 23,
+   "right": 27,
+   "middle": 0
+  },
+  "train_seconds": {
+   "small": 0.7,
+   "ten_x": 1.5,
+   "flow": 3.3
+  },
+  "one_peak": {
+   "std": 0.802,
+   "samples_near_a_group": 0.121,
+   "samples_near_the_middle": 0.099
+  }
+ },
+ "arm": {
+  "source": "preflight.json (demo laptop, 2026-12-26; the counts are the same on all three machines)",
+  "demos": {
+   "episodes": 200,
+   "left": 93,
+   "right": 107,
+   "expert_success": 200
+  },
+  "fork": {
+   "dpan_left_rad_per_step": -0.01225,
+   "dpan_right_rad_per_step": 0.01228,
+   "fraction_near_zero": 0.0,
+   "n_fork_samples": 1000,
+   "average_of_the_demos_rad_per_step": 0.00087,
+   "average_as_fraction_of_a_side_step": 0.071
+  },
+  "hist_demos": {
+   "edges": [
+    -0.01452,
+    -0.01314,
+    -0.01176,
+    -0.01037,
+    -0.00899,
+    -0.00761,
+    -0.00622,
+    -0.00484,
+    -0.00346,
+    -0.00207,
+    -0.00069,
+    0.00069,
+    0.00207,
+    0.00346,
+    0.00484,
+    0.00622,
+    0.00761,
+    0.00899,
+    0.01037,
+    0.01176,
+    0.01314,
+    0.01452
+   ],
+   "left": [
+    37,
+    332,
+    96,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "right": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    88,
+    392,
+    53
+   ]
+  },
+  "samples_at_fork": {
+   "n": 200,
+   "left": 84,
+   "right": 116,
+   "frac_left": 0.42,
+   "wilson95_left": [
+    0.354,
+    0.489
+   ],
+   "frac_between": 0.01,
+   "hist": [
+    0,
+    1,
+    63,
+    13,
+    5,
+    2,
+    0,
+    1,
+    1,
+    2,
+    5,
+    18,
+    88,
+    1,
+    0
+   ],
+   "mean_rad": 0.0124,
+   "demo_side_step_rad": 0.0829
+  },
+  "two_draws_disagree": 0.487,
+  "H": 16,
+  "H_e": 8,
+  "f_c_hz": 50,
+  "N": 8,
+  "chunk_covers_ms": 320.0,
+  "deadline_ms": 160.0,
+  "machines": {
+   "m5max-2026-12-26": {
+    "label": "demo laptop (M5 Max)",
+    "regression_ms": 0.026,
+    "flow_8_steps_ms": 0.27,
+    "flow_8_steps_max_ms": 0.318,
+    "flow_32_steps_ms": 1.044,
+    "flow_32_steps_max_ms": 1.116,
+    "slower_than_regression_x": 10.4,
+    "headroom_x": 592.6,
+    "T_net_ms": 0.0338,
+    "N_max": 4740
+   },
+   "colab-2026-12-26": {
+    "label": "Colab, free CPU",
+    "regression_ms": 0.15,
+    "flow_8_steps_ms": 1.778,
+    "flow_8_steps_max_ms": 4.252,
+    "flow_32_steps_ms": 7.607,
+    "flow_32_steps_max_ms": 134.132,
+    "slower_than_regression_x": 11.9,
+    "headroom_x": 90.0,
+    "T_net_ms": 0.2223,
+    "N_max": 719
+   },
+   "vm-2026-12-26": {
+    "label": "a virtual machine on it",
+    "regression_ms": 1.589,
+    "flow_8_steps_ms": 14.224,
+    "flow_8_steps_max_ms": 15.539,
+    "flow_32_steps_ms": 56.79,
+    "flow_32_steps_max_ms": 60.294,
+    "slower_than_regression_x": 9.0,
+    "headroom_x": 11.2,
+    "T_net_ms": 1.778,
+    "N_max": 89
+   }
+  }
+ },
+ "openvla_oft_table2": {
+  "source": "Kim et al., OpenVLA-OFT, RSS 2025 (arXiv:2502.19645), Table II: A100, chunk of 8, average of 100 queries",
+  "l1_regression_s": 0.0729,
+  "diffusion_50_steps_s": 1.907,
+  "chunk": 8
+ },
+ "pan_table1": {
+  "source": "Pan et al., ICLR 2026 (arXiv:2512.01809 v3), Table 1: success rate, one sample -> mean of 64 samples",
+  "Push-T": [
+   0.97,
+   0.95
+  ],
+  "Kitchen": [
+   0.99,
+   0.97
+  ],
+  "Tool-Hang": [
+   0.8,
+   0.76
+  ]
+ },
+ "speech_example": {
+  "source": "speech_ai/demos/w08_d1_mean_vs_sample/runs/rehearsal/rehearsal.json (2026-11-08, M5 Max)",
+  "sentence": "Mister Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+  "detail_2_6khz_pct": {
+   "speecht5": [
+    63.6,
+    68.7,
+    65.3
+   ],
+   "f5": [
+    100.4,
+    102.1,
+    93.5
+   ]
+  },
+  "f0_median_hz": {
+   "real": 111.7,
+   "f5": [
+    117.7,
+    120.2,
+    124.3
+   ]
+  },
+  "longest_pause_s": {
+   "real": 0.0,
+   "f5": [
+    0.27,
+    0.39,
+    0.36
+   ]
+  }
+ }
+}

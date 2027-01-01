@@ -1,0 +1,22 @@
+{
+ "note": "invented for W1: 40 people, 23 left and 17 right, a sideways step of 0.5 m; everything else is computed",
+ "n_left": 23,
+ "n_right": 17,
+ "step_m": 0.5,
+ "mean_m": -0.075,
+ "score_say_left": 0.425,
+ "score_say_right": 0.575,
+ "score_say_mean": 0.244375,
+ "score_say_zero": 0.25,
+ "people_who_chose_the_mean": 0,
+ "mean_with_4000_people_same_split": -0.075,
+ "p_draw_left": 0.575,
+ "p_two_draws_disagree": 0.4888,
+ "mean_by_split": {
+  "40:0": -0.5,
+  "30:10": -0.25,
+  "23:17": -0.075,
+  "20:20": 0.0,
+  "0:40": 0.5
+ }
+}

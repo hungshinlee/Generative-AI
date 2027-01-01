@@ -1,0 +1,360 @@
+<!-- 由 scripts/make_figs_w01.py 產生，勿手改；投影片用 {{< include assets/w01/toy-two-models.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 410" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-toy-two-models" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="30" font-size="27" fill="#1f2328" text-anchor="start" font-weight="700">a mixture with two centres</text><polygon points="70,175.261 285,175.261 285,198.739 70,198.739" fill="#c7d7ee"/><polygon points="285,175.261 500,57.8696 500,81.3478 285,198.739" fill="#c7d7ee"/><polygon points="285,198.739 500,292.652 500,316.13 285,175.261" fill="#c7d7ee"/><line x1="70" y1="322" x2="500" y2="322" stroke="#1f2328" stroke-width="1.2"/><line x1="70" y1="52" x2="70" y2="322" stroke="#1f2328" stroke-width="1.2"/><line x1="457" y1="56" x2="457" y2="322" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 5"/><svg x="424.624" y="330.676" width="64.752" height="22.0661" viewBox="0 0 64.752 22.066125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t20-figure_1">
+  <g id="t20-patch_1">
+   <path d="M 0 22.066125 
+L 64.752 22.066125 
+L 64.752 0 
+L 0 0 
+L 0 22.066125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t20-text_1">
+   <!-- $c = 0.8$ -->
+   <g style="fill: #6b7280" transform="translate(0 17.324437) scale(0.228 -0.228)">
+    <defs>
+     <path id="t20-Cmmi10-63" d="M 750 763 
+Q 750 484 892 290 
+Q 1034 97 1300 97 
+Q 1681 97 2032 272 
+Q 2384 447 2606 756 
+Q 2625 775 2656 775 
+Q 2688 775 2720 739 
+Q 2753 703 2753 672 
+Q 2753 647 2741 634 
+Q 2506 306 2109 117 
+Q 1713 -72 1288 -72 
+Q 981 -72 747 73 
+Q 513 219 384 462 
+Q 256 706 256 1013 
+Q 256 1444 497 1869 
+Q 738 2294 1138 2561 
+Q 1538 2828 1978 2828 
+Q 2266 2828 2495 2689 
+Q 2725 2550 2725 2278 
+Q 2725 2103 2623 1979 
+Q 2522 1856 2350 1856 
+Q 2247 1856 2176 1920 
+Q 2106 1984 2106 2088 
+Q 2106 2238 2215 2344 
+Q 2325 2450 2472 2450 
+L 2484 2450 
+Q 2409 2559 2267 2611 
+Q 2125 2663 1972 2663 
+Q 1597 2663 1315 2342 
+Q 1034 2022 892 1576 
+Q 750 1131 750 763 
+z
+" transform="scale(0.015625)"/>
+     <path id="t20-Cmr10-3d" d="M 481 850 
+Q 428 850 393 890 
+Q 359 931 359 978 
+Q 359 1031 393 1068 
+Q 428 1106 481 1106 
+L 4500 1106 
+Q 4547 1106 4581 1068 
+Q 4616 1031 4616 978 
+Q 4616 931 4581 890 
+Q 4547 850 4500 850 
+L 481 850 
+z
+M 481 2094 
+Q 428 2094 393 2131 
+Q 359 2169 359 2222 
+Q 359 2269 393 2309 
+Q 428 2350 481 2350 
+L 4500 2350 
+Q 4547 2350 4581 2309 
+Q 4616 2269 4616 2222 
+Q 4616 2169 4581 2131 
+Q 4547 2094 4500 2094 
+L 481 2094 
+z
+" transform="scale(0.015625)"/>
+     <path id="t20-Cmr10-30" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+     <path id="t20-Cmmi10-3a" d="M 538 353 
+Q 538 497 644 600 
+Q 750 703 891 703 
+Q 978 703 1062 656 
+Q 1147 609 1194 525 
+Q 1241 441 1241 353 
+Q 1241 213 1137 106 
+Q 1034 0 891 0 
+Q 750 0 644 106 
+Q 538 213 538 353 
+z
+" transform="scale(0.015625)"/>
+     <path id="t20-Cmr10-38" d="M 269 972 
+Q 269 1356 522 1651 
+Q 775 1947 1172 2144 
+L 934 2297 
+Q 716 2441 578 2680 
+Q 441 2919 441 3181 
+Q 441 3488 602 3734 
+Q 763 3981 1030 4122 
+Q 1297 4263 1600 4263 
+Q 1884 4263 2148 4147 
+Q 2413 4031 2583 3815 
+Q 2753 3600 2753 3303 
+Q 2753 3088 2651 2903 
+Q 2550 2719 2373 2572 
+Q 2197 2425 1997 2322 
+L 2363 2088 
+Q 2616 1922 2770 1653 
+Q 2925 1384 2925 1088 
+Q 2925 741 2739 456 
+Q 2553 172 2247 15 
+Q 1941 -141 1600 -141 
+Q 1269 -141 961 -6 
+Q 653 128 461 383 
+Q 269 638 269 972 
+z
+M 616 972 
+Q 616 719 755 509 
+Q 894 300 1122 181 
+Q 1350 63 1600 63 
+Q 1972 63 2275 280 
+Q 2578 497 2578 856 
+Q 2578 978 2529 1098 
+Q 2481 1219 2395 1317 
+Q 2309 1416 2203 1478 
+L 1344 2034 
+Q 1144 1928 976 1765 
+Q 809 1603 712 1400 
+Q 616 1197 616 972 
+z
+M 1056 2925 
+L 1831 2425 
+Q 2100 2581 2272 2803 
+Q 2444 3025 2444 3303 
+Q 2444 3519 2323 3698 
+Q 2203 3878 2009 3978 
+Q 1816 4078 1594 4078 
+Q 1400 4078 1203 4003 
+Q 1006 3928 878 3779 
+Q 750 3631 750 3431 
+Q 750 3131 1056 2925 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t20-Cmmi10-63" transform="translate(0 0.390625)"/>
+    <use xlink:href="#t20-Cmr10-3d" transform="translate(60.771484 0.390625)"/>
+    <use xlink:href="#t20-Cmr10-30" transform="translate(156.015625 0.390625)"/>
+    <use xlink:href="#t20-Cmmi10-3a" transform="translate(206.015625 0.390625)"/>
+    <use xlink:href="#t20-Cmr10-38" transform="translate(233.701172 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg><circle cx="457" cy="94.1435" r="9" fill="#15803d" stroke="#15803d" stroke-width="2"/><circle cx="457" cy="280.913" r="9" fill="#15803d" stroke="#15803d" stroke-width="2"/><circle cx="423" cy="186.648" r="9" fill="#fff" stroke="#dc2626" stroke-width="2"/><circle cx="445" cy="184.652" r="9" fill="#fff" stroke="#dc2626" stroke-width="2"/><circle cx="40" cy="364" r="8" fill="#15803d" stroke="#15803d" stroke-width="2"/><text x="58" y="372" font-size="23" fill="#15803d" text-anchor="start" font-weight="700">a run that found both ways</text><circle cx="40" cy="394" r="8" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="58" y="402" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">a run that did not: both centres in the middle</text><text x="510" y="180" font-size="27" fill="#1f2328" text-anchor="start" font-weight="700">2 of 5</text><text x="510" y="212" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">runs found</text><text x="510" y="242" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">both ways</text><g class="fragment" data-fragment-index="1"><text x="700" y="30" font-size="27" fill="#1f2328" text-anchor="start" font-weight="700">a sampler (a black box today), 8 steps</text><text x="700" y="64" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="159.9" lengthAdjust="spacing">2,000 draws at</text><svg x="866.118" y="43.0283" width="78.384" height="26.7116" viewBox="0 0 78.384 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t21-figure_1">
+  <g id="t21-patch_1">
+   <path d="M 0 26.711625 
+L 78.384 26.711625 
+L 78.384 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t21-text_1">
+   <!-- $c = 0.8$ -->
+   <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t21-Cmmi10-63" d="M 750 763 
+Q 750 484 892 290 
+Q 1034 97 1300 97 
+Q 1681 97 2032 272 
+Q 2384 447 2606 756 
+Q 2625 775 2656 775 
+Q 2688 775 2720 739 
+Q 2753 703 2753 672 
+Q 2753 647 2741 634 
+Q 2506 306 2109 117 
+Q 1713 -72 1288 -72 
+Q 981 -72 747 73 
+Q 513 219 384 462 
+Q 256 706 256 1013 
+Q 256 1444 497 1869 
+Q 738 2294 1138 2561 
+Q 1538 2828 1978 2828 
+Q 2266 2828 2495 2689 
+Q 2725 2550 2725 2278 
+Q 2725 2103 2623 1979 
+Q 2522 1856 2350 1856 
+Q 2247 1856 2176 1920 
+Q 2106 1984 2106 2088 
+Q 2106 2238 2215 2344 
+Q 2325 2450 2472 2450 
+L 2484 2450 
+Q 2409 2559 2267 2611 
+Q 2125 2663 1972 2663 
+Q 1597 2663 1315 2342 
+Q 1034 2022 892 1576 
+Q 750 1131 750 763 
+z
+" transform="scale(0.015625)"/>
+     <path id="t21-Cmr10-3d" d="M 481 850 
+Q 428 850 393 890 
+Q 359 931 359 978 
+Q 359 1031 393 1068 
+Q 428 1106 481 1106 
+L 4500 1106 
+Q 4547 1106 4581 1068 
+Q 4616 1031 4616 978 
+Q 4616 931 4581 890 
+Q 4547 850 4500 850 
+L 481 850 
+z
+M 481 2094 
+Q 428 2094 393 2131 
+Q 359 2169 359 2222 
+Q 359 2269 393 2309 
+Q 428 2350 481 2350 
+L 4500 2350 
+Q 4547 2350 4581 2309 
+Q 4616 2269 4616 2222 
+Q 4616 2169 4581 2131 
+Q 4547 2094 4500 2094 
+L 481 2094 
+z
+" transform="scale(0.015625)"/>
+     <path id="t21-Cmr10-30" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+     <path id="t21-Cmmi10-3a" d="M 538 353 
+Q 538 497 644 600 
+Q 750 703 891 703 
+Q 978 703 1062 656 
+Q 1147 609 1194 525 
+Q 1241 441 1241 353 
+Q 1241 213 1137 106 
+Q 1034 0 891 0 
+Q 750 0 644 106 
+Q 538 213 538 353 
+z
+" transform="scale(0.015625)"/>
+     <path id="t21-Cmr10-38" d="M 269 972 
+Q 269 1356 522 1651 
+Q 775 1947 1172 2144 
+L 934 2297 
+Q 716 2441 578 2680 
+Q 441 2919 441 3181 
+Q 441 3488 602 3734 
+Q 763 3981 1030 4122 
+Q 1297 4263 1600 4263 
+Q 1884 4263 2148 4147 
+Q 2413 4031 2583 3815 
+Q 2753 3600 2753 3303 
+Q 2753 3088 2651 2903 
+Q 2550 2719 2373 2572 
+Q 2197 2425 1997 2322 
+L 2363 2088 
+Q 2616 1922 2770 1653 
+Q 2925 1384 2925 1088 
+Q 2925 741 2739 456 
+Q 2553 172 2247 15 
+Q 1941 -141 1600 -141 
+Q 1269 -141 961 -6 
+Q 653 128 461 383 
+Q 269 638 269 972 
+z
+M 616 972 
+Q 616 719 755 509 
+Q 894 300 1122 181 
+Q 1350 63 1600 63 
+Q 1972 63 2275 280 
+Q 2578 497 2578 856 
+Q 2578 978 2529 1098 
+Q 2481 1219 2395 1317 
+Q 2309 1416 2203 1478 
+L 1344 2034 
+Q 1144 1928 976 1765 
+Q 809 1603 712 1400 
+Q 616 1197 616 972 
+z
+M 1056 2925 
+L 1831 2425 
+Q 2100 2581 2272 2803 
+Q 2444 3025 2444 3303 
+Q 2444 3519 2323 3698 
+Q 2203 3878 2009 3978 
+Q 1816 4078 1594 4078 
+Q 1400 4078 1203 4003 
+Q 1006 3928 878 3779 
+Q 750 3631 750 3431 
+Q 750 3131 1056 2925 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t21-Cmmi10-63" transform="translate(0 0.390625)"/>
+    <use xlink:href="#t21-Cmr10-3d" transform="translate(60.771484 0.390625)"/>
+    <use xlink:href="#t21-Cmr10-30" transform="translate(156.015625 0.390625)"/>
+    <use xlink:href="#t21-Cmmi10-3a" transform="translate(206.015625 0.390625)"/>
+    <use xlink:href="#t21-Cmr10-38" transform="translate(233.701172 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="944.502" y="64" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="233.1" lengthAdjust="spacing">: where do they land?</text><line x1="700" y1="322" x2="1220" y2="322" stroke="#1f2328" stroke-width="1.2"/><rect x="714" y="167.396" width="96" height="154.604" rx="3" fill="#0b5cad" fill-opacity="0.85"/><text x="762" y="155.396" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="700">45.2%</text><text x="762" y="354" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">near −0.8</text><rect x="844" y="317.046" width="96" height="4.95417" rx="3" fill="#dc2626" fill-opacity="0.85"/><text x="892" y="305.046" font-size="23" fill="#dc2626" text-anchor="middle" font-weight="700">1.4%</text><text x="892" y="354" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">between</text><rect x="974" y="145.7" width="96" height="176.3" rx="3" fill="#b45309" fill-opacity="0.85"/><text x="1022" y="133.7" font-size="23" fill="#b45309" text-anchor="middle" font-weight="700">51.6%</text><text x="1022" y="354" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">near +0.8</text><rect x="1104" y="316.192" width="96" height="5.80833" rx="3" fill="#6b7280" fill-opacity="0.85"/><text x="1152" y="304.192" font-size="23" fill="#6b7280" text-anchor="middle" font-weight="700">1.7%</text><text x="1152" y="354" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">elsewhere</text></g><text x="1220" y="394" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">w01-data.json (toy): synthetic data, one run each</text></svg>
+```

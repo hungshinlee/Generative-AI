@@ -1,0 +1,809 @@
+{
+ "note": "Every number on the W2 slides. Sources: (check) prep/runs/container-2026-12-28/w02-check.json; (colab) prep/runs/colab-2026-12-28/m1-student-summary.json; (w1) assets/w01/w01-data.json. Counts are the same on every machine (fixed seeds); times are not.",
+ "corridor": {
+  "note": "made up: 40 people (23 left, 17 right, as in week 1), a small step of 10 cm; head counts follow an invented rule (prep/w02_check.py, section A0); positions are computed",
+  "rounds": [
+   {
+    "stands_at_cm": 0.0,
+    "left": 23,
+    "right": 17,
+    "fraction": 0.15
+   },
+   {
+    "stands_at_cm": -1.5,
+    "left": 26,
+    "right": 14,
+    "fraction": 0.3
+   },
+   {
+    "stands_at_cm": -4.5,
+    "left": 36,
+    "right": 4,
+    "fraction": 0.8
+   },
+   {
+    "stands_at_cm": -12.5,
+    "left": 40,
+    "right": 0,
+    "fraction": 1.0
+   },
+   {
+    "stands_at_cm": -22.5,
+    "left": 40,
+    "right": 0,
+    "fraction": 1.0
+   }
+  ],
+  "ends_at_cm": -32.5,
+  "decided_person_ends_at_cm": -50.0,
+  "behind_cm": 17.5,
+  "tie": {
+   "on_the_line_ends_at_cm": 0.0,
+   "one_cm_left": [
+    {
+     "stands_at_cm": -1.0,
+     "left": 22,
+     "right": 18,
+     "fraction": 0.1
+    },
+    {
+     "stands_at_cm": -2.0,
+     "left": 24,
+     "right": 16,
+     "fraction": 0.2
+    },
+    {
+     "stands_at_cm": -4.0,
+     "left": 33,
+     "right": 7,
+     "fraction": 0.65
+    },
+    {
+     "stands_at_cm": -10.5,
+     "left": 40,
+     "right": 0,
+     "fraction": 1.0
+    },
+    {
+     "stands_at_cm": -20.5,
+     "left": 40,
+     "right": 0,
+     "fraction": 1.0
+    }
+   ],
+   "one_cm_left_ends_at_cm": -30.5,
+   "one_cm_right_ends_at_cm": 30.5
+  }
+ },
+ "command_vs_report": {
+  "source": "check, section A: base joint, sine target, amplitude 0.384 rad, measured after the first second",
+  "amp_rad": 0.383972,
+  "by_hz": {
+   "0.5": {
+    "follows": 1.0,
+    "late_ms": 14
+   },
+   "2.0": {
+    "follows": 0.955,
+    "late_ms": 133
+   },
+   "5.0": {
+    "follows": 0.197,
+    "late_ms": 84
+   }
+  },
+  "rms_action_minus_state_on_the_demos_rad": 0.0105
+ },
+ "demos": {
+  "source": "colab + check, section B",
+  "episodes": 200,
+  "left": 93,
+  "right": 107,
+  "rows": 15158,
+  "fork_step_rows": 200,
+  "fork_step_fraction": 0.0132,
+  "steps_per_episode_median": 76.0,
+  "steps_max": 85,
+  "fork_step_index_median": 9.0,
+  "rerecord_same_seed_max_abs_diff": 0.0,
+  "real_arm": {
+   "dataset": "lerobot/svla_so101_pickplace @ f641879",
+   "episodes_in_the_file": 50,
+   "dt_ms": 33.33
+  }
+ },
+ "fork": {
+  "source": "colab (histogram), w1 (bin edges), check section B (probe)",
+  "n_actions": 1000,
+  "edges": [
+   -0.01452,
+   -0.01314,
+   -0.01176,
+   -0.01037,
+   -0.00899,
+   -0.00761,
+   -0.00622,
+   -0.00484,
+   -0.00346,
+   -0.00207,
+   -0.00069,
+   0.00069,
+   0.00207,
+   0.00346,
+   0.00484,
+   0.00622,
+   0.00761,
+   0.00899,
+   0.01037,
+   0.01176,
+   0.01314,
+   0.01452
+  ],
+  "hist_left": [
+   37,
+   332,
+   96,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hist_right": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   88,
+   392,
+   53
+  ],
+  "dpan_left": -0.01225,
+  "dpan_right": 0.01228,
+  "fraction_near_zero": 0.0,
+  "rho_left": 0.465,
+  "plain_average_rad_per_step": 0.00087,
+  "plain_average_ratio": 0.071,
+  "probe": {
+   "-2": {
+    "correct": 23,
+    "n": 60,
+    "wilson95": [
+     0.271,
+     0.51
+    ]
+   },
+   "0": {
+    "correct": 29,
+    "n": 60,
+    "wilson95": [
+     0.362,
+     0.607
+    ]
+   },
+   "1": {
+    "correct": 58,
+    "n": 60,
+    "wilson95": [
+     0.886,
+     0.991
+    ]
+   },
+   "2": {
+    "correct": 59,
+    "n": 60,
+    "wilson95": [
+     0.911,
+     0.997
+    ]
+   },
+   "3": {
+    "correct": 60,
+    "n": 60,
+    "wilson95": [
+     0.94,
+     1.0
+    ]
+   },
+   "4": {
+    "correct": 60,
+    "n": 60,
+    "wilson95": [
+     0.94,
+     1.0
+    ]
+   },
+   "6": {
+    "correct": 60,
+    "n": 60,
+    "wilson95": [
+     0.94,
+     1.0
+    ]
+   },
+   "8": {
+    "correct": 60,
+    "n": 60,
+    "wilson95": [
+     0.94,
+     1.0
+    ]
+   },
+   "12": {
+    "correct": 60,
+    "n": 60,
+    "wilson95": [
+     0.94,
+     1.0
+    ]
+   }
+  }
+ },
+ "policies": {
+  "source": "colab: coin hidden is training seed 0, coin visible is training seed 3 (the notebook's defaults)",
+  "open_loop_rmse_rad": {
+   "coin_hidden": 0.00108,
+   "coin_visible": 0.00082
+  },
+  "params": 135942,
+  "ratio_open_loop": {
+   "coin_hidden": {
+    "0": 0.2761,
+    "1": 0.8891,
+    "2": 0.9984,
+    "5": 0.987
+   },
+   "coin_visible": {
+    "0": 0.9206,
+    "1": 1.0179,
+    "2": 1.0118,
+    "5": 1.0018
+   }
+  },
+  "ratio_closed_loop_coin_hidden": {
+   "0": 0.289,
+   "1": 0.607,
+   "2": 0.864,
+   "3": 0.964
+  },
+  "closed_loop": {
+   "coin_hidden": {
+    "success": 95,
+    "n": 100,
+    "wilson95": [
+     0.888,
+     0.978
+    ],
+    "left": 25,
+    "right": 75,
+    "side_matches_coin": 47,
+    "outcomes": {
+     "success": 95,
+     "hit_stuck": 5
+    }
+   },
+   "coin_visible": {
+    "success": 100,
+    "n": 100,
+    "wilson95": [
+     0.963,
+     1.0
+    ],
+    "left": 52,
+    "right": 48,
+    "side_matches_coin": 100,
+    "outcomes": {
+     "success": 100
+    }
+   }
+  },
+  "side_matches_own_sign_at_fork": 72,
+  "tip_offset_at_fork_median_mm": 1.06,
+  "push": {
+   "none": {
+    "left": 25,
+    "right": 75,
+    "success": 95
+   },
+   "left": {
+    "left": 86,
+    "right": 14,
+    "success": 98
+   },
+   "right": {
+    "left": 0,
+    "right": 100,
+    "success": 100
+   }
+  },
+  "tens_coin_hidden": [
+   10,
+   10,
+   9,
+   9,
+   9,
+   9,
+   10,
+   9,
+   10,
+   10
+  ]
+ },
+ "seeds": {
+  "source": "check, sections C, D, E: same demonstrations, same network, same 100 scenes; only the training seed changes",
+  "coin_hidden": [
+   {
+    "seed": 0,
+    "success": 95,
+    "wilson95": [
+     0.888,
+     0.978
+    ],
+    "left": 25,
+    "right": 75,
+    "open_loop_rmse": 0.001082,
+    "ratio_at_fork": 0.2761,
+    "first10": 10
+   },
+   {
+    "seed": 1,
+    "success": 92,
+    "wilson95": [
+     0.85,
+     0.959
+    ],
+    "left": 24,
+    "right": 75,
+    "open_loop_rmse": 0.001067,
+    "ratio_at_fork": 0.2656,
+    "first10": 10
+   },
+   {
+    "seed": 2,
+    "success": 100,
+    "wilson95": [
+     0.963,
+     1.0
+    ],
+    "left": 31,
+    "right": 69,
+    "open_loop_rmse": 0.001077,
+    "ratio_at_fork": 0.2827,
+    "first10": 10
+   },
+   {
+    "seed": 3,
+    "success": 90,
+    "wilson95": [
+     0.826,
+     0.945
+    ],
+    "left": 29,
+    "right": 63,
+    "open_loop_rmse": 0.001102,
+    "ratio_at_fork": 0.2684,
+    "first10": 9
+   },
+   {
+    "seed": 4,
+    "success": 100,
+    "wilson95": [
+     0.963,
+     1.0
+    ],
+    "left": 28,
+    "right": 72,
+    "open_loop_rmse": 0.001065,
+    "ratio_at_fork": 0.2628,
+    "first10": 10
+   },
+   {
+    "seed": 5,
+    "success": 99,
+    "wilson95": [
+     0.946,
+     0.998
+    ],
+    "left": 31,
+    "right": 69,
+    "open_loop_rmse": 0.001075,
+    "ratio_at_fork": 0.2823,
+    "first10": 10
+   },
+   {
+    "seed": 6,
+    "success": 87,
+    "wilson95": [
+     0.79,
+     0.922
+    ],
+    "left": 29,
+    "right": 70,
+    "open_loop_rmse": 0.001097,
+    "ratio_at_fork": 0.2689,
+    "first10": 9
+   },
+   {
+    "seed": 7,
+    "success": 76,
+    "wilson95": [
+     0.668,
+     0.833
+    ],
+    "left": 47,
+    "right": 53,
+    "open_loop_rmse": 0.00106,
+    "ratio_at_fork": 0.2544,
+    "first10": 10
+   },
+   {
+    "seed": 8,
+    "success": 87,
+    "wilson95": [
+     0.79,
+     0.922
+    ],
+    "left": 22,
+    "right": 67,
+    "open_loop_rmse": 0.001055,
+    "ratio_at_fork": 0.2498,
+    "first10": 10
+   },
+   {
+    "seed": 9,
+    "success": 98,
+    "wilson95": [
+     0.93,
+     0.994
+    ],
+    "left": 32,
+    "right": 67,
+    "open_loop_rmse": 0.001061,
+    "ratio_at_fork": 0.2815,
+    "first10": 10
+   },
+   {
+    "seed": 10,
+    "success": 100,
+    "wilson95": [
+     0.963,
+     1.0
+    ],
+    "left": 34,
+    "right": 66,
+    "open_loop_rmse": 0.001039,
+    "ratio_at_fork": 0.2791,
+    "first10": 10
+   },
+   {
+    "seed": 11,
+    "success": 81,
+    "wilson95": [
+     0.722,
+     0.875
+    ],
+    "left": 36,
+    "right": 51,
+    "open_loop_rmse": 0.001055,
+    "ratio_at_fork": 0.2372,
+    "first10": 9
+   },
+   {
+    "seed": 12,
+    "success": 100,
+    "wilson95": [
+     0.963,
+     1.0
+    ],
+    "left": 33,
+    "right": 67,
+    "open_loop_rmse": 0.00105,
+    "ratio_at_fork": 0.2676,
+    "first10": 10
+   },
+   {
+    "seed": 13,
+    "success": 71,
+    "wilson95": [
+     0.615,
+     0.79
+    ],
+    "left": 23,
+    "right": 65,
+    "open_loop_rmse": 0.001095,
+    "ratio_at_fork": 0.2593,
+    "first10": 9
+   },
+   {
+    "seed": 14,
+    "success": 97,
+    "wilson95": [
+     0.915,
+     0.99
+    ],
+    "left": 29,
+    "right": 68,
+    "open_loop_rmse": 0.001077,
+    "ratio_at_fork": 0.2703,
+    "first10": 10
+   },
+   {
+    "seed": 15,
+    "success": 94,
+    "wilson95": [
+     0.875,
+     0.972
+    ],
+    "left": 29,
+    "right": 71,
+    "open_loop_rmse": 0.001101,
+    "ratio_at_fork": 0.2618,
+    "first10": 10
+   },
+   {
+    "seed": 16,
+    "success": 100,
+    "wilson95": [
+     0.963,
+     1.0
+    ],
+    "left": 41,
+    "right": 59,
+    "open_loop_rmse": 0.001047,
+    "ratio_at_fork": 0.2599,
+    "first10": 10
+   },
+   {
+    "seed": 17,
+    "success": 95,
+    "wilson95": [
+     0.888,
+     0.978
+    ],
+    "left": 32,
+    "right": 68,
+    "open_loop_rmse": 0.001046,
+    "ratio_at_fork": 0.2658,
+    "first10": 9
+   },
+   {
+    "seed": 18,
+    "success": 99,
+    "wilson95": [
+     0.946,
+     0.998
+    ],
+    "left": 33,
+    "right": 67,
+    "open_loop_rmse": 0.001079,
+    "ratio_at_fork": 0.2847,
+    "first10": 10
+   },
+   {
+    "seed": 19,
+    "success": 99,
+    "wilson95": [
+     0.946,
+     0.998
+    ],
+    "left": 25,
+    "right": 75,
+    "open_loop_rmse": 0.001064,
+    "ratio_at_fork": 0.285,
+    "first10": 10
+   }
+  ],
+  "coin_visible": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "coin_hidden_first_ten_seeds": [
+   95,
+   92,
+   100,
+   90,
+   100,
+   99,
+   87,
+   76,
+   87,
+   98
+  ],
+  "paired_first10": {
+   "visible_wins": 8,
+   "ties": 2,
+   "hidden_wins": 0
+  },
+  "summary": {
+   "min": 71,
+   "max": 100,
+   "median": 96.0,
+   "below_90": 5,
+   "at_100": 5
+  },
+  "others_vs_95": {
+   "interval_counts": [
+    89,
+    98
+   ],
+   "inside": 5,
+   "above": 9,
+   "below": 5,
+   "below_list": [
+    71,
+    76,
+    81,
+    87,
+    87
+   ],
+   "above_list": [
+    98,
+    99,
+    99,
+    99,
+    100,
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  "lecturers_other_seed": {
+   "seed": 319132,
+   "success": 82,
+   "wilson95": [
+    0.733,
+    0.883
+   ],
+   "first10": 9
+  },
+  "first10_all_seeds": [
+   10,
+   10,
+   10,
+   9,
+   10,
+   10,
+   9,
+   10,
+   10,
+   10,
+   10,
+   9,
+   10,
+   9,
+   10,
+   10,
+   10,
+   9,
+   10,
+   10
+  ],
+  "open_loop": {
+   "n": 21,
+   "min": 0.00104,
+   "max": 0.0011,
+   "spearman_with_success": -0.201,
+   "lowest": [
+    {
+     "seed": 10,
+     "open_loop_rmse": 0.001039,
+     "success": 100
+    },
+    {
+     "seed": 319132,
+     "open_loop_rmse": 0.001045,
+     "success": 82
+    },
+    {
+     "seed": 17,
+     "open_loop_rmse": 0.001046,
+     "success": 95
+    }
+   ],
+   "highest": {
+    "seed": 3,
+    "open_loop_rmse": 0.001102,
+    "success": 90
+   }
+  },
+  "once_only": {
+   "spearman_ratio_at_fork_vs_success": 0.611,
+   "passed_right_min": 51,
+   "passed_right_max": 75
+  }
+ },
+ "wilson": {
+  "source": "check, section D (wilson_examples) and C (wilson_by_count)",
+  "2/10": [
+   0.057,
+   0.51
+  ],
+  "4/10": [
+   0.168,
+   0.687
+  ],
+  "10/10": [
+   0.722,
+   1.0
+  ],
+  "95/100": [
+   0.888,
+   0.978
+  ],
+  "100/100": [
+   0.963,
+   1.0
+  ],
+  "82/100": [
+   0.733,
+   0.883
+  ]
+ },
+ "T_gen_ms": {
+  "source": "demo laptop: w1 (preflight 2026-12-26); Colab free CPU: colab (2026-12-28); range over three Colab runs: course-outline.md W2, budget table",
+  "demo_laptop_median": 0.026,
+  "colab": {
+   "calls": 300,
+   "median_ms": 0.172,
+   "p95_ms": 0.22,
+   "max_ms": 0.494
+  },
+  "colab_three_runs": {
+   "median": [
+    0.15,
+    0.17
+   ],
+   "max": [
+    0.46,
+    5.6
+   ]
+  },
+  "deadline_ms": 20.0
+ },
+ "colab_seconds": {
+  "setup": 19.4,
+  "record": 10.2,
+  "train_coin_hidden": 97.14,
+  "train_coin_visible": 94.62,
+  "rollouts_coin_hidden": 3.5,
+  "rollouts_coin_visible": 5.7,
+  "push": 6.2,
+  "total": 373.7
+ }
+}

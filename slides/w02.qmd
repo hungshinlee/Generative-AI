@@ -1,0 +1,931 @@
+---
+# 此檔由 bin/publish_slides.py 從投影片正本產生（中文講稿區塊已剝除），請勿直接編輯。正本在 private repo 的 <course>/slides/。
+title: "Platform Lab: Recording Your First Demonstrations in Simulation and Closing the Loop with a Regression Policy"
+subtitle: "Generative AI · Week 2 · lab"
+author: "Hung-Shin Lee"
+lang: en
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    slide-number: c/t
+    show-slide-number: all
+    # 目標顯示尺寸：1280×800（16:10），四門課相同（根 CLAUDE.md〈顯示目標〉）。
+    width: 1280
+    height: 800
+    margin: 0.04
+    center: false
+    progress: true
+    transition: none
+    navigation-mode: linear
+    incremental: false
+    # inline SVG 的 fragment：?print-pdf 時整張印在一頁
+    pdf-separate-fragments: false
+    chalkboard:
+      buttons: true
+    html-math-method:
+      method: katex
+      url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
+    # 講稿（notes 區塊）裡的數學只輸出 MathML（照 nlp_llm/slides/w03.qmd；根 CLAUDE.md〈講稿的寫法〉內容的硬規則 1）。
+    include-after-body:
+      - text: |
+          <script>
+          (function () {
+            var items = [];
+            document.querySelectorAll('aside.notes .math').forEach(function (el) {
+              items.push({ el: el, tex: el.textContent, display: el.classList.contains('display') });
+              el.classList.remove('math');
+              el.classList.add('notes-math');
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+              items.forEach(function (it) {
+                katex.render(it.tex, it.el, { displayMode: it.display, output: 'mathml', throwOnError: false });
+              });
+            });
+          })();
+          </script>
+---
+
+## Two photos of the same person: which way is he going?
+
+::: {.ask}
+On three, point with your hand: is he about to walk around the pillar on the **left**, or on the **right**?
+:::
+
+{{< include assets/w02/photos.inline.qmd >}}
+
+::: {.footer}
+The example, 1 of 3 · the corridor from week 1, one step further on
+:::
+
+## Count it: he steps by the class average, round after round
+
+::: {.ask}
+Each round, the class sees where he stands **now** and points. He takes the **average** of your answers as his step. Where does he end up?
+:::
+
+{{< include assets/w02/rounds.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+**Exactly 20 against 20.** What happens to him now?
+:::
+
+::: {.footer}
+The example, 2 of 3 · the class, the step and every head count: made up · positions: computed
+:::
+
+## Swap the words: the photo becomes an observation
+
+| in the corridor | on the robot arm | its name |
+|:------------|:--------------|:------|
+| the photo of where he stands | the 10 numbers that the arm reads | observation $\mathbf{o}_t$ |
+| the class's answers to one photo | what the demonstrations did at that observation | $p_{\text{data}}(\mathbf{a} \mid \mathbf{o})$ |
+| the average of the answers | what a regression policy returns | one answer |
+| one round | one control step, 20 ms | $1 / f_c$ |
+| the next photo is taken where **he** went | the next observation is the policy's own doing | **closed loop** |
+| photos of someone who decided at once | the observations in the demonstrations | **open loop** |
+| photo A: you can't tell · photo B: you can | guess the coin from the observation | a probe |
+| how many photos are like photo A | for how many steps the observation can't tell | **how wide the fork is** |
+| a light push from the side | one command, replaced | a push |
+
+::: {.small}
+**Not alike:** the head counts are made up; a real network moves between two groups in its own way (why 3) · late in a corridor costs a few centimetres; beside a post there is little room (why 2) · this walker has no memory, he looks again every round (week 3)
+:::
+
+::: {.footer}
+The example, 3 of 3 · in the corridor the answer is one number; on the arm it is six joint targets
+:::
+
+# Week 1 left one question open. A policy that returns one answer, in a closed loop on the arm: does it really hit the post? {.section-title}
+
+## Today's route: two halves, six stops, three whys
+
+{{< include assets/w02/route.inline.qmd >}}
+
+::: {.small}
+Blue, numbered: the **three whys** you should be able to answer when you leave. Grey: know that it exists, and where to find it. Anything tagged [Advanced]{.advtag} goes one level deeper; no why depends on it.
+:::
+
+::: {.footer}
+why 1: p30–p34 · half-time: p35 · why 2: p36–p44 · why 3: p45–p51 · votes: p32, p39, p46, p49
+:::
+
+## By the end of today: what to say, and what to hold
+
+**The three whys**
+
+1. If the actions at the fork fall into two groups: what else to measure before you judge whether averaging will hurt, and how
+2. What a regression policy outputs at the fork step, and why that alone does not tell you how the arm moves in the closed loop
+3. Why one success count cannot compare two policies: what the interval covers, and what the training seed adds
+
+**Know that it exists, and where**
+
+4. Load a pinned model, step it at a fixed rate $f_c$, store demonstrations by episode; why `action` is not the next `observation.state`
+5. Time one decision, and fill in the first row of the generation budget: $T_{\text{gen}} < H_e / f_c$
+
+::: {.small}
+**In your hands when you leave:** a table of demonstrations that you can explain column by column · a regression policy with a success count that you measured · the first row of your budget
+:::
+
+## Notation for today
+
+| symbol | what it is | in today's notebook |
+|:------|:------------------|:-------------|
+| $\mathbf{o}_t$ | observation: what the policy sees at step $t$ | 10 numbers: 6 joint angles, the post, the goal |
+| $\mathbf{a}_t$ | action: the command, 6 target angles | the column `action` |
+| $f_c$ | control rate; $1 / f_c$ is one control step | 50 Hz; 20 ms |
+| $\delta t_{\mathrm{sim}}$,  $n_{\mathrm{sub}}$ | physics timestep; physics steps in one control step | 5 ms; 4 |
+| $H$,  $H_e$,  $N$ | actions per output; actions executed; network calls | 1, 1, 1 |
+| $T_{\text{gen}}$ | the time for one decision: observation in, action out | you measure it |
+| $\pi$,  $F$ | the policy; the arm plus the simulator | |
+| $\rho$ | the share of demonstrations that went left | 93 of 200 |
+| $s$,  $n$ | successes; episodes run | $n = 100$ |
+
+::: {.footer}
+$\delta t_{\mathrm{sim}}$, $n_{\mathrm{sub}}$, $F$ and $\rho$ are used this week only · every other symbol keeps its meaning all term
+:::
+
+## How a lab session runs: vote, then run the cell
+
+::: {.prose}
+| on the slide | in your notebook | what you do |
+|:------|:--------|:----------------|
+| **Vote** | **Predict first** | Decide before you run. Then the cell prints the evidence, on your own screen |
+| **Your turn** | **Your turn** | Change something, look, and write down an answer |
+| [Advanced]{.advtag} | cells tagged *Advanced* | One level deeper. Skip freely |
+:::
+
+- The notebook is yours: **one copy each**, saved to your own Drive. No laptop? Share one with a neighbour
+- **Do not choose "Run all" today.** We run it section by section, so that you can predict first
+- Stuck on a cell? Raise a hand. The projector runs the same notebook: watch, and catch up later
+- The seeds are fixed: up to section 11, your numbers are the same as mine. Section 12 is yours alone
+
+::: {.footer}
+Lab milestone 1 · m1_demos_and_regression.ipynb · runs on Colab: nothing to install, no GPU
+:::
+
+# Stop 1: Does the first cell run? What is the arm, on the screen and inside the program? {.section-title}
+
+## Open the notebook: four clicks and one cell
+
+1. Course website → **Lab Project** → milestone 1 → **Open in Colab**
+2. **File → Save a copy in Drive**. From now on you work in your own copy
+3. Run the first code cell (**§0 Setup**), then the next one (**§1 The robot model**). Only these two
+4. No error? You have a simulator and an arm. Put a hand up if a cell fails
+
+::: {.claim}
+Nothing is installed on your laptop, and nothing needs a GPU: the notebook runs on Google's machine, and your laptop is only the screen.
+:::
+
+::: {.small}
+On our trial runs the first cell took 16 to 19 s. A whole class on one classroom network has not been tried: if Colab is slow, watch the projector and run it after class.
+:::
+
+::: {.footer}
+Notebook §0–§1 · a Google account that can open Colab is enough
+:::
+
+## What the first cells fetch, and why versions are pinned
+
+| layer | what it is | who stands on it |
+|:--------|:----------------|:-----------|
+| `mujoco` + NumPy, pandas, PyTorch | the simulator's core, arrays, tables, small networks | **your code, all term** |
+| LeRobot | here, only a **file format** for recorded episodes | your table borrows its column names |
+| the `lerobot` package, benchmark tasks | fast-moving frameworks on top | the lecturer's demos only |
+
+- **Pinned:** `mujoco` 4.2.0 · the arm's model file at one commit · the public recording at one revision. **A result you cannot reproduce is not a result**
+
+::: {.claim}
+What you take away is not a framework. It is four verbs: **model, state, step, record.**
+:::
+
+::: {.footer}
+robotstudio_so101 @ 0b8773a (MuJoCo Menagerie, Apache-2.0) · svla_so101_pickplace @ f641879
+:::
+
+## Look at the arm: six joints; a command is a target angle
+
+| joint | what it does | command range (rad) |
+|:---|:---|---:|
+| `shoulder_pan` | turns the whole arm at its base | −1.92 to 1.92 |
+| `shoulder_lift` | lifts the upper arm | −1.75 to 1.75 |
+| `elbow_flex` | bends the elbow | −1.69 to 1.69 |
+| `wrist_flex` | bends the wrist | −1.66 to 1.66 |
+| `wrist_roll` | rolls the wrist | −2.74 to 2.84 |
+| `gripper` | opens and closes | −0.17 to 1.75 |
+
+::: {.claim}
+A command is **not** a force and **not** a speed. It is "go to this angle". A small controller inside each joint, the **servo**, pushes it there, and it can only push so hard.
+:::
+
+::: {.footer}
+SO-101 in MuJoCo · projector: the interactive viewer · today `shoulder_pan` decides left or right
+:::
+
+## Model and state: what stays, and what changes
+
+::: {.prose}
+| | `MjModel` — the model | `MjData` — the state |
+|:---|:------------------|:------------------|
+| holds | what is not expected to change: masses, joints, actuators | everything that changes: positions `qpos`, velocities `qvel`, commands `ctrl`, `time` |
+| you | load it once, from a file | read it and write it at every step |
+| in today's words | the arm part of $F$ | what the observation is read from |
+:::
+
+$$\mathbf{o}_{t+1} = F\big(\mathbf{o}_t,\ \mathbf{a}_t\big) \qquad\text{one control step:}\qquad \texttt{mj\_step(model, data)},\ \text{a few times}$$
+
+::: {.claim}
+Keep them apart. A **policy** reads the state and writes the command. Everything else on this line is the simulator.
+:::
+
+::: {.footer}
+Notebook §2 · MuJoCo documentation, Overview: *Separation of model and data*
+:::
+
+# Stop 2: How often does the arm get a command, and can it keep up? {.section-title}
+
+## The smallest loop: read, command, step
+
+```python
+for k in range(K):                    # one pass = one control step
+    u[k] = u_fn(k)                    # the command for this step: target angles
+    q[k] = d.qpos[arm.qadr]           # record first ...
+    d.ctrl[:] = u[k]                  # ... then act
+    for _ in range(n_sub):            # a few physics steps inside one control step
+        mujoco.mj_step(m, d)
+```
+
+- `u_fn(k)`: **you** decide the command. In this cell: a sine wave on the base joint
+- **Record first, then act:** row $k$ holds the angle *before* command $k$ has had any effect
+
+::: {.firstpic}
+**Think of it this way first:** the command in row $k$ is where the arm will be in row $k+1$. p20 corrects this.
+:::
+
+::: {.footer}
+Notebook §3, `simulate` · lightly trimmed here
+:::
+
+## Three clocks: physics, control, recording
+
+| clock | symbol | in the notebook | who sets it |
+|:-----|:---|:---|:------|
+| physics timestep: one small step of the simulator | $\delta t_{\mathrm{sim}}$ | 5 ms | the model file |
+| control step: how often a new command is sent | $1 / f_c$ | 20 ms ($f_c$ = 50 Hz) | the task |
+| recording interval: how often a row is stored | | 20 ms | you |
+
+$$\frac{1}{f_c} = n_{\mathrm{sub}} \cdot \delta t_{\mathrm{sim}} \qquad\qquad 20\ \text{ms} = 4 \times 5\ \text{ms}$$
+
+::: {.claim .warn}
+Want it faster, or a coarser table? Change how many physics steps you take, or how often you store a row. **Do not change the physics timestep:** that changes the physics.
+:::
+
+::: {.footer}
+Notebook §3 · the deadline in $T_{\text{gen}} < H_e / f_c$ is built from the middle clock
+:::
+
+## The physics timestep, the scene file, and two bodies that the code moves {.advanced}
+
+- The Menagerie model files are **not edited**. The notebook writes a second scene file, `scene_obstacle.xml`, that includes them and adds two bodies: the post and the goal
+- These are **mocap bodies**: they have no joints. The code sets their position for every episode, through `d.mocap_pos`
+- The physics timestep belongs to the numerical solver. A larger timestep is not "the same motion, computed faster": it is a different solution
+- The model file has friction and damping in its joints, with values chosen by its authors. Backlash is defined but not applied, and the servo gains are not a one-to-one copy of the real motors. The file's own comments say so
+
+::: {.footer}
+Advanced · notebook §4 · MuJoCo documentation, Computation: *Choosing timestep and integrator*
+:::
+
+## The command and the report, drawn together
+
+::: {.ask}
+Run the first plotting cell of §3 as it is: the target of the base joint swings twice a second.
+:::
+
+{{< include assets/w02/cmd-2hz.inline.qmd >}}
+
+::: {.small}
+Two curves, and later two columns of your table: the **command** is `action`; what the arm **reports** is `observation.state`.
+:::
+
+::: {.footer}
+Notebook §3 · simulated SO-101, base joint · w02-data.json
+:::
+
+## Your turn 1: 0.5 Hz, then 5 Hz — predict, then run
+
+::: {.ask}
+Set `FREQ_HZ = 0.5`, then `5.0`. Before each run, tell your neighbour what the two curves will look like.
+:::
+
+{{< include assets/w02/cmd-turn.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+`action` is a command, `observation.state` is a report, and a servo sits between them. Slow: they almost agree. Fast: they do not. A policy learns "see the report, output the command": **it needs both columns.**
+:::
+
+::: {.footer}
+Notebook §3, Your turn 1 · corrects the yellow box on p16
+:::
+
+## Why a fast command is not followed: the servo has limits {.advanced}
+
+- Each joint has a **position actuator**: it pushes with a force that grows with the gap between the target and the current angle
+- The push is **capped**. When the target moves fast, the gap grows, the force hits its cap, and the joint falls behind
+- So the report is a smoothed, delayed copy of the command: complete at 0.5 Hz, 96% at 2 Hz, 20% at 5 Hz
+- On a real arm there is more between the two columns, such as backlash in the gears. The model file's own comments say what it leaves out
+
+::: {.footer}
+Advanced · gains and force limits: the model file, robotstudio_so101
+:::
+
+# Stop 3: How do we make the arm do a task that has two ways, and write down how it did it? {.section-title}
+
+## The task: a post in the way
+
+{{< include assets/w02/task.inline.qmd >}}
+
+::: {.claim}
+Last week's pillar is now a real post. **Success is written down before anything is run**, and the notebook never changes it afterwards.
+:::
+
+::: {.footer}
+Notebook §4, `SPEC` · left or right of the post is the sign of the base joint
+:::
+
+## A scripted expert tosses a coin, and the coin is not in the observation
+
+- The demonstrations come from a script, the **expert**. In every episode it tosses a coin: pass on the **left** (+1) or on the **right** (−1)
+- It goes to the fork point F, turns off to a point beside the post, travels past it, and turns back to the goal
+- It has no timer. It only looks at how far the tip has come
+- The policy will see **10 numbers**: 6 joint angles, the position of the post, the position of the goal
+
+::: {.claim .warn}
+**The coin is not one of the ten numbers.** At the fork step, one and the same observation goes with two different actions.
+:::
+
+::: {.small}
+One loop for everything: read the observation → compute → send the command → step. Recording a demonstration and testing a policy use this same loop; only `policy` changes.
+:::
+
+::: {.footer}
+Notebook §5, `expert` and `rollout`
+:::
+
+## Inside the expert: way-points and a small inverse-kinematics problem {.advanced}
+
+- **Way-points**, relative to the post: the fork point F (4 cm in front), a point A beside the post, a point B past it, then the goal. The coin picks the side of A and B
+- At every step the expert aims at the next way-point and asks: which joint angles put the tip there? That is **inverse kinematics** (IK)
+- Here it is a small problem: **four joints for four numbers** — the x, y, z of the tip and the pitch of the gripper — solved with the Jacobian of the tip
+- The output is six target angles. The expert moves the tip at 0.10 m/s and slows down near the goal
+
+::: {.footer}
+Advanced · notebook §5: `aim_point`, `solve_ik`, `tip_jacobian`
+:::
+
+## Record 200 demonstrations into a table: one row is one instant
+
+| column | what it holds |
+|:----------|:------------------------|
+| `episode_index`, `frame_index`, `timestamp` | which episode, which step, and when |
+| `observation.state` | six joint angles, in radians: what the arm **reports** |
+| `action` | six target angles, in radians: what the arm is **told** |
+| `observation.environment_state` | where the post and the goal are |
+| `coin` | +1 left, −1 right: kept to check the data, **never shown to the policy** |
+
+- 200 episodes, seeds 0 to 199: **93 went left, 107 went right**. 15,158 rows, about 76 per episode
+- The simulator is deterministic: the same seed gives the same episode, bit for bit. **A re-run is not a new demonstration.** So every episode moves the start pose, the post and the goal a little
+
+::: {.footer}
+Notebook §6 · column names follow the LeRobotDataset convention · stored as a Parquet file
+:::
+
+## The same two columns on a real arm
+
+- A public recording of a real SO-101: `lerobot/svla_so101_pickplace`. The cell downloads one file of about 370 KB, at a fixed revision, and reads it with pandas
+- It has the **same column names** as your table: `observation.state` and `action`
+- 50 episodes, one row every 33 ms. **The unit is different:** LeRobot's normalised joint values, not radians. The cell plots the data in its own unit and converts nothing
+
+::: {.claim}
+Same names, same layout: the code that reads your table reads a recording of a real arm. Later, when you swap in real data, nothing else has to change.
+:::
+
+::: {.footer}
+Notebook §6 · Apache-2.0 · the rest of the notebook does not depend on this file
+:::
+
+## Inside a LeRobotDataset: tables, videos, and a description {.advanced}
+
+- A LeRobotDataset is a folder: **Parquet** files for the numbers (one row per frame), **MP4** files for the cameras, and a few small files that describe the columns, the tasks and the frame rate
+- Today we read one Parquet file with pandas and ignore the rest. No camera images this week
+- On this public recording, the command runs ahead of the report by about 4 rows, 133 ms: the same gap you saw at stop 2, on real hardware (measured in *Predictive AI*, week 2)
+
+::: {.footer}
+Advanced · Cadene et al., *LeRobot*, ICLR 2026 (arXiv:2602.22818) · the dataset card
+:::
+
+## Today's pipeline: from a scene to a success count
+
+{{< include assets/w02/pipeline.inline.qmd >}}
+
+::: {.footer}
+In: a model file, a task, seeds · out: a table, two pictures, two success counts, one budget row
+:::
+
+# Why 1: If the actions at the fork fall into two clean groups, why do you still have to measure for how long the observation cannot tell which way the expert went? {.section-title}
+
+## Predict first: what did the expert do just after the fork?
+
+::: {.ask}
+Take the first five steps after the fork step, in all 200 episodes: 1,000 actions. How far does each one turn the base joint? Sketch the histogram. Where should there be **no** samples?
+:::
+
+::: {.fragment}
+{{< include assets/w02/hist.inline.qmd >}}
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** the data has two groups, so this is a task that regression cannot do. p33 corrects this.
+:::
+:::
+
+::: {.footer}
+Notebook §7 (1) · 1,000 actions from 200 demonstrations · w02-data.json
+:::
+
+## Vote: “one step after the fork, ten numbers tell the side”
+
+::: {.ask}
+A straight-line classifier sees only the ten numbers, **one step after** the fork step. Can it tell which way the expert went? **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** At the fork step it is a coin toss: right in 29 of 60 episodes. One step later: 58 of 60.
+:::
+
+::: {.fragment}
+{{< include assets/w02/probe.inline.qmd >}}
+:::
+
+::: {.footer}
+Why 1 · notebook §7 (2), `coin_probe` · 60 episodes that the classifier has not seen · w02-data.json
+:::
+
+## Your turn 2: how wide is the fork?
+
+::: {.ask}
+Read the picture and the table on your screen, and write down:
+
+1. At which step, counted from the fork step, does the observation start to give the coin away?
+2. The coin is never in the observation. Which of the ten numbers can tell the side, and why only from that step on?
+3. For how many steps does a policy that sees only the observation have **no way of knowing** the side?
+:::
+
+::: {.claim .fragment}
+The fork is **one step wide**: 200 rows out of 15,158, **1.3%** of the table. "Two groups" is a fact about those 200 observations, not about the whole data set.
+:::
+
+::: {.small .fragment}
+So the yellow box needs a second half: two groups in the data, **and** many observations that cannot tell them apart. Whether this one step is enough to make regression fail, only the closed loop can say.
+:::
+
+::: {.footer}
+Notebook §7, Your turn 2 · corrects the yellow box on p31
+:::
+
+## Why only there: the average splits by the coin
+
+- At the fork step the observation cannot tell. 93 of the 200 episodes turn left, by $-0.01225$ rad; 107 turn right, by $+0.01228$ rad
+- Week 1: the best single answer under squared error is the average
+
+$$\frac{93 \times (-0.01225) + 107 \times 0.01228}{200} = +0.0009\ \text{rad per step:}\quad \text{7\% of one side step}$$
+
+::: {.fragment}
+$$\mathbf{a}^\star(\mathbf{o}) = \mathbb{E}[\mathbf{a} \mid \mathbf{o}] = \rho\, \mathbf{a}_{\mathrm{L}} + (1 - \rho)\, \mathbf{a}_{\mathrm{R}} \qquad \rho:\ \text{the chance that this episode went left, given } \mathbf{o}$$
+:::
+
+::: {.fragment}
+- One step later, the observation tells the side: $\rho$ is 0 or 1, and the average **is** the expert's action
+:::
+
+::: {.claim .fragment}
+The average of two ways exists only where the observation cannot tell them apart. So ask of any data set: **how many such observations are there?**
+:::
+
+::: {.footer}
+Why 1 · week 1's formula, this task's numbers · $\mathbf{a}_{\mathrm{L}}$, $\mathbf{a}_{\mathrm{R}}$: the expert's action going left, right
+:::
+
+## Half-time: four stops answered, two to go
+
+![](assets/w02/half-time.svg){.nostretch width="100%"}
+
+::: {.small}
+So far: the data has two right actions at one step, and one right action everywhere else. From here: train a policy that returns one answer on this data, and put it in the loop.
+:::
+
+::: {.footer}
+route: p6 · first half: p10–p34 · second half: p36–p51
+:::
+
+# Why 2: You know what the policy outputs at the fork. Why does that not yet tell you what the arm will do in the closed loop? {.section-title}
+
+## Two regression policies: coin hidden, coin visible
+
+::: {.ask}
+Start the training cell of §8 **now**. It trains two networks: about three minutes on Colab. While it runs, take a sheet of paper.
+:::
+
+- A small network: three layers, 256 units wide. In: the observation. Out: the action for **one** step ($H = H_e = 1$). Nothing is sampled ($N = 1$)
+- Trained with squared error against the expert's action, on 180 demonstrations. The last 20 are held out
+- **Coin hidden:** it sees the ten numbers. **Coin visible:** it sees an eleventh number, the coin
+
+::: {.small}
+The network outputs the *change* from the current joint angles. On the 20 held-out demonstrations the cell reports the **open-loop error**: how far one output is from the expert's action, on an observation taken from a demonstration.
+:::
+
+::: {.footer}
+Notebook §8 · 135,942 parameters · one training seed for the whole class
+:::
+
+## Training and use are two different pictures
+
+{{< include assets/w02/train-use.inline.qmd >}}
+
+::: {.footer}
+The open-loop error is measured in the left picture · the success count is measured in the right one
+:::
+
+## Vote: “the coin-hidden policy mostly hits the post”
+
+::: {.ask}
+On paper: draw the post from above and the path that you expect in the **closed loop**. Write down how many of 100 episodes will succeed. Then decide — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It succeeds in 95 of 100 episodes. It touches the post in 5.
+:::
+
+::: {.fragment}
+| | succeeded, of 100 | passed on the left | passed on the right | touched the post |
+|:---|---:|---:|---:|---:|
+| coin hidden | **95** | 25 | 75 | 5 |
+| coin visible | **100** | 52 | 48 | 0 |
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** 95 successes in 100 episodes, so this policy's success rate is 95%. p47 and p50 correct this.
+:::
+:::
+
+::: {.footer}
+Why 2 · notebook §8 to §10 · 100 new scenes, the same for both policies
+:::
+
+## What it outputs at the fork step, and in the steps after it
+
+::: {.small}
+How far the policy turns the base joint, as a share of how far the expert turned it. **1** = as far as the expert. **0** = it does not turn.
+:::
+
+| | at the fork step | 1 step later | 2 steps | 3 steps |
+|:--------------------|:---:|:---:|:---:|:---:|
+| a plain average of the two groups | 0.07 | | | |
+| coin hidden, on the demonstrations' observations | **0.28** | 0.89 | 1.00 | |
+| coin hidden, in the closed loop | **0.29** | 0.61 | 0.86 | 0.96 |
+| coin visible, on the demonstrations' observations | 0.92 | 1.02 | 1.01 | |
+| the walker in the corridor (made up) | 0.15 | 0.30 | 0.80 | 1.00 |
+
+::: {.claim .fragment}
+At the fork step it hardly turns: last week's average. But now the arm is a little off-centre. There the data has only one way, and the policy follows it. It is two or three steps late, like the walker.
+:::
+
+::: {.footer}
+Why 2 · notebook §9 · the closed-loop row: the lecturer's run of the same policy
+:::
+
+## The closed loop is a feedback
+
+$$\text{training:}\quad \mathbf{o}_{t+1}\ \text{comes from the recording} \qquad\qquad \text{use:}\quad \mathbf{o}_{t+1} = F\big(\mathbf{o}_t,\ \pi(\mathbf{o}_t)\big)$$
+
+| | measured on | what it tells you |
+|:------|:---------------|:------------------|
+| the open-loop error | observations that the **expert** made | how close one output is to the expert's action |
+| the success count | observations that the **policy** makes for itself | whether the whole path works |
+
+::: {.claim}
+Two different sets of observations: one number does not give you the other. And feedback cuts both ways. It can make a small error grow. Today it did the opposite: it resolved the fork.
+:::
+
+::: {.footer}
+Why 2 · open-loop errors on held-out demonstrations: 0.00108 rad (hidden), 0.00082 rad (visible)
+:::
+
+## Feedback can also make errors grow {.advanced}
+
+- Suppose the policy makes a mistake with a small chance $\epsilon$ at each step, on observations like those in the demonstrations
+- One mistake takes it to an observation that no demonstration contains. There it has learned nothing, and it can go on making mistakes until the episode ends
+- Over $T$ steps the total cost can grow like $T^2 \epsilon$, not like $T \epsilon$. This is **compounding error**
+- Weeks 4 and 9 come back to it
+
+::: {.footer}
+Advanced · Ross, Gordon & Bagnell, AISTATS 2011, introduction; the bound: Ross & Bagnell, 2010
+:::
+
+## Which side does it pass, and who decided?
+
+::: {.ask}
+Your turn 3, questions 1 and 2. When the coin is hidden, what decides the side?
+:::
+
+| | passed on the left | on the right | same side as the coin |
+|:---|---:|---:|---:|
+| coin hidden | 25 | 75 | 47 of 100 |
+| coin visible | 52 | 48 | 100 of 100 |
+
+::: {.fragment}
+- **Not the coin.** The scene still tosses one, but this policy cannot see it: 47 of 100 is a coin toss
+- **Not a plan.** At the fork step the tip is about 1 mm off the centre line, and the policy's small output leans one way. In 72 of 100 episodes the arm passes on that side
+:::
+
+::: {.claim .fragment}
+Like the walker at 20 against 20: nobody chose. The first small lean did.
+:::
+
+::: {.footer}
+Why 2 · notebook §10, Your turn 3 · 72 and 1 mm: the lecturer's run
+:::
+
+## Predict first: one push at the fork step
+
+::: {.ask}
+At the fork step only, replace the policy's command by the expert's step to the **left** (first run), or to the **right** (second run). One command out of about 70. After it, the policy decides again. Out of 100 episodes, how many follow the push?
+:::
+
+::: {.fragment}
+| at the fork step | passed on the left | on the right | succeeded, of 100 |
+|:-----------|---:|---:|---:|
+| no push | 25 | 75 | 95 |
+| one step to the left | **86** | 14 | 98 |
+| one step to the right | 0 | **100** | 100 |
+:::
+
+::: {.claim .fragment}
+It did not learn to choose a side, and regression is not "enough". It does not hit because, one step after the fork, **the observation gives the side away** — whichever side it is on.
+:::
+
+::: {.small .fragment}
+Three reasons why a one-answer policy may not hit: the data has only one way · the observation leaks the side · regression really is enough. Here: the second.
+:::
+
+::: {.footer}
+Why 2 · notebook §10, *One push at the fork step* · the class's coin-hidden policy
+:::
+
+# Why 3: Why is one success count not enough to say which of two policies is better? {.section-title}
+
+## Vote: “100 of 100 beats 95 of 100: coin visible is better”
+
+::: {.ask}
+Both policies ran the same 100 scenes. This is question 3 of Your turn 3. Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends** on what else you know. From these two numbers alone, you cannot tell.
+:::
+
+::: {.fragment}
+{{< include assets/w02/intervals.inline.qmd >}}
+:::
+
+::: {.footer}
+Why 3 · notebook §10, `wilson(s, n)` · w02-data.json
+:::
+
+## What the interval covers
+
+- `wilson(s, n)`: $s$ successes in $n$ episodes → the range of success rates that such a count is compatible with. The notebook gives you the function; week 14 derives it
+- It answers one question: **this same policy, on another batch of scenes — how different could the count be?**
+- Few episodes, wide interval. 10 of 10 only says "somewhere between 0.72 and 1"
+- Two intervals overlap? Write **"cannot tell apart"**, and say what would settle it
+
+::: {.claim}
+95 of 100 is not "a success rate of 95%". It is a count. Report it with its number of episodes and its interval: **95 of 100, 0.89 to 0.98.**
+:::
+
+::: {.footer}
+Why 3 · notebook §10, Your turn 3 · first half of the correction to the yellow box on p39
+:::
+
+## Time one decision: the first row of your generation budget
+
+::: {.ask}
+Run §11. Which of the three numbers must be below the deadline for the arm to be on time at **every** step?
+:::
+
+| $T_{\text{gen}}$: observation in, action out | median | 95th percentile | maximum | deadline $H_e / f_c$ |
+|:----------------|---:|---:|---:|---:|
+| Colab, free CPU (one run) | 0.17 ms | 0.22 ms | 0.49 ms | 20 ms |
+| the demo laptop | 0.026 ms | | | 20 ms |
+
+::: {.fragment}
+**The maximum.** "Every step" means the slowest step. On three Colab runs the maximum was between 0.46 and 5.6 ms: still below 20 ms.
+:::
+
+::: {.small .fragment}
+| what is generated | conditioning | path | time | how long it lasts | who judges |
+|:-----|:-----|:-----|:-----|:-----|:-----|
+| one action: 6 numbers | 10 numbers, no encoder | one call ($N = 1$), nothing sampled | $T_{\text{gen}} = T_{\text{net}}$: yours, with its hardware | $H = H_e = 1$: 20 ms | a success rule fixed in advance; 100 episodes, an interval |
+:::
+
+::: {.footer}
+Notebook §11 · 20 warm-up calls, then 300 timed calls · w02-data.json
+:::
+
+## Vote: “a new training seed: the count stays in the interval”
+
+::: {.ask}
+The class's policy: 95 of 100, interval 0.888 to 0.978 (89 to 97 successes). Train it again: same data, network and scenes, a new random seed. **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False**, most of the time. Of 19 other seeds: 5 inside, 9 above, 5 below (71, 76, 81, 87, 87).
+:::
+
+::: {.fragment}
+{{< include assets/w02/seeds.inline.qmd >}}
+:::
+
+::: {.footer}
+Why 3 · notebook §12, Your turn 4 · the 20 reference runs: w02-data.json
+:::
+
+## Back to the open vote: ten training seeds for each policy
+
+| training seed | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|:-------|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| coin visible, of 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+| coin hidden, of 100 | 95 | 92 | 100 | 90 | 100 | 99 | 87 | 76 | 87 | 98 |
+
+::: {.claim .ok .fragment}
+**Now you can say it:** seed by seed, coin visible wins 8 times and ties twice. It took the same scenes, enough episodes, **and more than one seed**.
+:::
+
+::: {.fragment}
+- A success count has two sources of change: **which episodes you ran**, and **which network came out of the training**. The interval covers only the first
+- So the last cell of the budget row reads: a success rule fixed in advance; 100 episodes, an interval, **and the training seeds**
+:::
+
+::: {.footer}
+Why 3 · notebook §12 · second half of the correction to the yellow box on p39
+:::
+
+## Two shortcuts that do not work
+
+| the shortcut | what we measured | so |
+|:----------|:-------------------------|:--------------|
+| **Stop after ten episodes** | All 20 coin-hidden seeds get 9 or 10 of their first 10, also the two that end at 71 and 76 of 100 | 10 of 10 only says "between 0.72 and 1" |
+| **Pick the policy with the lowest open-loop error** | 21 training runs: every error is between 0.00104 and 0.00110 rad, yet successes run from 71 to 100 | The lowest error: 100 of 100. The second lowest: 82 of 100 |
+
+::: {.claim}
+Neither ten episodes nor the open-loop error would have told you which training runs are the weak ones. Only the closed loop does: enough episodes, on the same scenes, for more than one seed.
+:::
+
+::: {.footer}
+Why 3 · the same finding on larger tasks: Mandlekar et al., CoRL 2021, §4.5 and Appendix G
+:::
+
+## Where the interval comes from {.advanced}
+
+- The textbook interval, $\hat{p} \pm z \sqrt{\hat{p}(1 - \hat{p}) / n}$ with $\hat{p} = s / n$, breaks at the edges: for 10 of 10 it gives $1 \pm 0$, as if ten episodes proved a perfect policy
+- The **Wilson interval** asks instead: for which true rates $p$ would a count like ours be unsurprising? With $z = 1.96$ for 95%:
+
+$$\frac{\hat{p} + \dfrac{z^2}{2n}}{1 + \dfrac{z^2}{n}} \ \pm\ \frac{z}{1 + \dfrac{z^2}{n}} \sqrt{\frac{\hat{p}(1 - \hat{p})}{n} + \frac{z^2}{4 n^2}}$$
+
+- 10 of 10 → 0.72 to 1.00 · 95 of 100 → 0.89 to 0.98
+
+::: {.footer}
+Advanced · `wilson(s, n)` in genlab.py · week 14 derives it
+:::
+
+## Two things we measured once and have not explained {.advanced}
+
+- **The lean at the fork and the success count.** Over 21 training runs, the smaller the share of the expert's turn at the fork step, the fewer successes: rank correlation 0.61. One measurement, not followed up
+- **Every seed prefers the right.** All 20 coin-hidden seeds pass on the right more often: 51 to 75 times in 100. The demonstrations went right 107 times and left 93 times. We have not tested whether that is the reason
+- Both are observations, not results. If you want a small project of your own, here are two
+
+::: {.footer}
+Advanced · w02-data.json (seeds)
+:::
+
+# Where this goes {.section-title}
+
+## The three whys, asked again
+
+::: {.ask}
+Pick one. Tell the person next to you why: in your own words, in English, without a formula. Then check.
+:::
+
+**1** · If the actions at the fork fall into two clean groups, why do you still have to measure for how long the observation cannot tell which way the expert went?
+
+::: {.small .fragment}
+The histogram says that there are two ways at the fork. It does not say for how long the observation cannot tell them apart. Here that is one step. After it, the position of the arm gives the side away (p32–p34).
+:::
+
+**2** · You know what the policy outputs at the fork. Why does that not yet tell you what the arm will do in the closed loop?
+
+::: {.small .fragment}
+Every action changes what the policy sees next. At the fork its output is close to the average, so the arm moves only a little to one side. But the next observation is already off-centre. There the data has only one way, and the policy follows it (p39–p44).
+:::
+
+**3** · Why is one success count not enough to say which of two policies is better?
+
+::: {.small .fragment}
+A success count changes with the episodes you run and with the seed you train with. With few episodes the interval is wide, and a retrained policy can fall outside it. To compare two policies you need the same scenes, enough episodes and more than one seed. The open-loop error cannot replace this (p46–p51).
+:::
+
+::: {.footer}
+The same three questions as on p6
+:::
+
+## The opening question, answered stop by stop
+
+| stop | in one line |
+|:---------|:--------------------------|
+| 1 · the notebook | A model, a state, and one call that moves the state a step |
+| 2 · stepping | A command every 20 ms; the report follows a slow command, not a fast one |
+| 3 · demonstrations | A coin that the policy cannot see; one row per step, a report and a command |
+| 4 · why 1 | Two ways at the fork, but for one step only: 1.3% of the rows |
+| 5 · why 2 | It hardly turns at the fork, then follows the side it is on: the loop resolves the fork |
+| 6 · why 3 | 95 of 100 for one training run; 71 to 100 over twenty of them |
+
+::: {.claim}
+**Does a one-answer policy really hit the post?** Here, mostly not — and "not hitting" is itself unstable. It did not learn to choose; it looks again at every step, and the fork is one step wide.
+:::
+
+::: {.footer}
+The opening question: p6 · every number: w02-data.json
+:::
+
+## Lab milestone 1: what you have when you are done
+
+- Your notebook, with *Your turn 1* to *4* answered and the budget row of §11 filled in
+- Your drawing from §8, next to what the arm really did
+- The one-line **run summary** of the last cell, printed after you ran §12 with your own student ID
+
+::: {.claim}
+Four habits to keep from today: the prediction is written **before** the run · success is defined **before** the run · $T_{\text{gen}}$ is measured, with its hardware · every success count comes with its episodes, its interval and its seed.
+:::
+
+::: {.small}
+This regression policy comes back every week: it is the baseline that each generative model has to beat. `genlab.py` holds today's functions, unchanged; milestone 2 loads it and continues from here.
+:::
+
+::: {.footer}
+Lab milestone 1 · a line of the check in §10 says `different`? Send me the run summary
+:::
+
+## Next week: what if it has to decide a whole stretch at once?
+
+- Today it did not hit because it **looks again at every step**, and the fork is one step wide
+- Take those two conditions away: let the policy commit to a whole stretch of actions at once, or make the fork wider
+- Then an average is no longer a small delay. To avoid it, the model has to keep **both** ways, and pick one
+
+::: {.claim}
+Week 3: the oldest way to keep both. Add a variable that nobody observes, $\mathbf{z}$ — the coin, learned.
+:::
+
+::: {.small}
+No required reading this week. If you read one thing: the first two pages of chapter 4 of *Robot Learning: A Tutorial*, with its Figure 20. Ask how much of each of its two problems you found in your own notebook.
+:::
+
+::: {.footer}
+Week 3 · likelihood, latent variables and the VAE
+:::
+
+## Sources
+
+::: {.small}
+**The simulator and the data format**
+
+- MuJoCo documentation, <https://mujoco.readthedocs.io/>: *Separation of model and data*, *Choosing timestep and integrator*, the Python chapter. Documentation, not a paper
+- Todorov, Erez & Tassa, *MuJoCo: A physics engine for model-based control*, IROS 2012 (DOI 10.1109/iros.2012.6386109)
+- `robotstudio_so101` in the MuJoCo Menagerie (github.com/google-deepmind/mujoco_menagerie), Apache-2.0. A model file, not a paper
+- Cadene et al., *LeRobot: An Open-Source Library for End-to-End Robot Learning*, ICLR 2026 (arXiv:2602.22818)
+- `lerobot/svla_so101_pickplace`, Hugging Face Hub, Apache-2.0. A dataset card, not a paper
+
+**A policy that returns one answer, in the closed loop**
+
+- Capuano et al., *Robot Learning: A Tutorial*, arXiv:2510.12403: chapters 1 and 2; the first two pages of chapter 4, with Figure 20. A tutorial, not peer-reviewed
+- Ross, Gordon & Bagnell, *A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning*, AISTATS 2011 (arXiv:1011.0686): the introduction ([Advanced]{.advtag})
+- Mandlekar et al., *What Matters in Learning from Offline Human Demonstrations for Robot Manipulation* (robomimic), CoRL 2021 (arXiv:2108.03298): §4.5 and Appendix G
+- Florence et al., *Implicit Behavioral Cloning*, CoRL 2021 (arXiv:2109.00137): regression and multi-valued mappings
+:::
+
+## Acronyms in this deck, I–S
+
+| | |
+|:----|:----------------|
+| IK | inverse kinematics: from where the tip should be to the joint angles that put it there (p25) |
+| mocap | motion capture; in MuJoCo, a *mocap body* is a body whose position the code sets directly (p18) |
+| SO-101 | the name of the arm: a six-joint open-source arm (week 1) |

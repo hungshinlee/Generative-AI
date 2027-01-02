@@ -1,0 +1,83 @@
+---
+title: "W1｜Why Robots Need Generative Models: Multimodal Data, the Failure of Averaging, and the Anatomy of a Generation Problem"
+subtitle: "Part I — Foundations of Generative Modeling · 為什麼機器人需要生成模型：多峰分布、平均的失敗與生成問題的解剖"
+toc-depth: 2
+---
+
+<!-- 此檔由 scripts/build_weeks.py 從課程大綱過濾產生，請勿直接編輯。大綱正本在 private repo（$COURSE_OUTLINE），改完請重跑腳本。 -->
+
+::: {.callout-note appearance="minimal"}
+[**▶ Slides for this week**](../slides/w01.qmd)
+
+[**▶ Reading guide (English)**](../guides/w01-en.qmd)
+
+[**▶ 中文導讀**](../guides/w01.qmd)
+:::
+
+## Where This Fits
+This first week does one thing. It shows where a model that returns **one answer** goes wrong, and what it takes to **draw a sample** instead.
+
+The lecture opens with a show of hands. There is a pillar in the middle of a corridor and a door behind it. Do you walk around it on the left or on the right? Everything the week is about already happens in that minute. After three slides the words change to the robot arm this course uses all semester: a simulated SO-101, a short post in its way, and demonstrations that pass the post on either side.
+
+Three *whys* carry the week. You should be able to answer all three in your own words when you leave.
+
+1. When one situation has two right actions, why does a model trained to give one answer return an action that nobody demonstrated?
+2. Why does drawing a sample cost something that regression does not?
+3. Before we call a generative policy better, why do we have to compare it with a well-tuned regression baseline?
+
+The other stops are things to know about and know where to find: the parts of a generation problem (data distribution, condition, sample, likelihood, and why training and use are two different pictures), a map of four model families, the six cells of the **generation budget**, five questions to ask of any paper on generative models, and a short example in which the same failure is heard in synthetic speech.
+
+No generative model is opened up this week. The VAE comes in week 3, autoregressive models in week 4, diffusion in weeks 5 and 6, and flow matching in week 7. The one small generative model you see this week is used as a black box. Slides tagged *Advanced* go one level deeper (derivations, variants, details of the literature). None of the three whys depends on them.
+
+One question is left open on purpose. Put a one-answer policy in a closed loop on the arm: does it really hit the post? This week only looks at what it outputs at the fork. You measure the rest yourself in the week 2 lab.
+
+## Learning Objectives
+1. Explain what a model learns when it returns a single answer, is trained with squared error, and sees two right actions for the same observation. Say whether a larger network or more data changes this.
+2. Explain what drawing a sample costs beyond one pass of regression. Check whether a policy is in time: say what each side of $T_{\text{gen}} < H_e / f_c$ is and where it is measured.
+3. Explain on what grounds a generative policy can be called better than regression: who judges a sample, and why it has to be compared with a well-tuned regression baseline. Know that the reason "because demonstrations are multimodal" is still an open question; we come back to it in week 9.
+4. Fill in the six cells of the generation budget for a generation problem. Say in one sentence each how four model families turn a random source into data, and which step is the expensive one.
+5. Read a paper on a generative policy with the five questions. Given a description of a failure, tell apart averaging (moving between two ways), two draws that disagree, and being too slow.
+
+## Demos
+This week has two live demos with code. Both are published so that you can read them, re-run them, and change them. **You are not required to run anything**, and the numbers the slides quote from them are the rehearsal records checked in with the code. Each folder's `README.md` gives requirements, commands, keys, and what you should see; the index at [`demos/`](https://github.com/hungshinlee/Generative-AI/tree/main/demos) explains the shared environment. Demo 2 of this week (the speech example, slides p25–p27) plays stored recordings and has no code.
+
+| | Slides | What it shows | Needs | Runs on |
+|----------------------|-------|----------------------------------------------|---------------|----------|
+| [**Demo 1**](https://github.com/hungshinlee/Generative-AI/tree/main/demos/w01_d1_forked_road)<br>[three models on a forked road]{.demo-sub} | p12–p15, p22 | **Why:** when one situation has two right answers, what does a model trained to give one answer return?<br>**What you see:** synthetic data in two dimensions: a road that forks into two ways. A small regression network is trained while you watch, then one ten times larger. Stored pictures show a mixture of two Gaussians and a sampler on the same data.<br>**Result:** after the fork, both networks answer between the two ways (at $c = 0.8$: 0.006 and 0.007, while the data sit near $\pm 0.8$). The sampler's draws land on the two ways. | `torch`, `numpy`, `matplotlib` | laptop CPU, no GPU |
+| [**Demo 3**](https://github.com/hungshinlee/Generative-AI/tree/main/demos/w01_d3_fifty_draws)<br>[one fork, fifty draws, one stopwatch]{.demo-sub} | p33–p37, p40 | **Why:** a draw keeps both ways. What does it cost that regression does not?<br>**What you see:** a simulated SO-101 arm held at the fork in front of a short post. A small generative policy, trained before class and used as a black box, is called fifty times on that one observation; each call is timed.<br>**Result:** the fifty chunks split into two bundles (21 head left, 29 head right; 84 and 116 in 200 draws before class). One call takes a few tenths of a millisecond on a laptop CPU, about ten times one call of regression; the deadline is 160 ms. | `mujoco`, `torch`, `numpy`, `matplotlib`; the arm model from MuJoCo Menagerie | laptop CPU, no GPU |
+
+Tested on an Apple M5 Max (macOS 27, Python 3.12) and in a Linux container, with the versions pinned in `demos/versions.lock`. Both demos open a matplotlib window; keys are typed in the window.
+
+## References
+**Textbooks and background**
+
+- **UDL** (Prince, *Understanding Deep Learning*): the chapter on unsupervised learning, for the taxonomy of generative models. **BB** (Bishop & Bishop, *Deep Learning: Foundations and Concepts*): the section on mixture density networks. **PML2** (Murphy, *Probabilistic Machine Learning: Advanced Topics*): the introduction to Part IV, for reference.
+- **RLT**: Capuano et al., *Robot Learning: A Tutorial*, arXiv:2510.12403. Background from behaviour cloning to generative policies. A long tutorial, not peer-reviewed.
+
+**Why one answer fails**
+
+- Bishop, **Mixture Density Networks**, Neural Computing Research Group Report NCRG/94/004, Aston University, 1994. A technical report. Its abstract is this week's argument, and its example is the inverse kinematics of a robot arm.
+- Mathieu, Couprie & LeCun, **Deep Multi-Scale Video Prediction Beyond Mean Square Error**, arXiv:1511.05440, 2015. The shortest argument for why a squared-error loss gives blurry predictions when several futures are possible.
+- Florence et al., **Implicit Behavioral Cloning**, CoRL 2021 (arXiv:2109.00137). The claim that regression cannot fit discontinuous or multi-valued mappings from observation to action.
+
+**Generative policies, and whether multimodality is the reason**
+
+- Chi et al., **Diffusion Policy: Visuomotor Policy Learning via Action Diffusion**, RSS 2023 (arXiv:2303.04137). One of the main characters of this course, read closely in week 9. This week only its motivation.
+- Pan et al., **Much Ado About Noising: Dispelling the Myths of Generative Robotic Control**, ICLR 2026 (arXiv:2512.01809; we read version 3). Argues that multimodality is not why generative policies win. **If you read one paper this week, read this one**, with the five questions in hand.
+- He et al., **Demystifying Diffusion Policies: Action Memorization and Simple Lookup Table Alternatives**, arXiv:2505.05787, 2025. A preprint. Argues that with little data a diffusion policy behaves like a lookup table.
+- Jia et al., **MARS Policy: Multimodality Only When It Matters**, arXiv:2605.29766, 2026. A preprint, not peer-reviewed. The other side of the debate.
+- Kim et al., **Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success** (OpenVLA-OFT), RSS 2025 (arXiv:2502.19645). Evidence that regression is still a strong baseline, and a measurement of what sampling costs on a large model. Read closely in week 11.
+- Liu et al., **Bidirectional Decoding: Improving Action Chunking via Guided Test-Time Sampling**, arXiv:2408.17355, 2024. The trade-off between consistency across chunks and reacting to surprises. Used again in weeks 9 and 10.
+- Ross, Gordon & Bagnell, **A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning**, AISTATS 2011 (arXiv:1011.0686). Compounding error in behaviour cloning. Background this week; used from week 2.
+
+**Advanced**
+
+- Theis, van den Oord & Bethge, **A Note on the Evaluation of Generative Models**, arXiv:1511.01844, 2015. Likelihood and sample quality do not imply each other.
+- Nalisnick et al., **Do Deep Generative Models Know What They Don't Know?**, ICLR 2019 (arXiv:1810.09136).
+- Three families that were not replaced by diffusion, one paper each: Huang et al., **The GAN is dead; long live the GAN! A Modern GAN Baseline**, NeurIPS 2024 (arXiv:2501.05441); Zhai et al., **Normalizing Flows are Capable Generative Models**, ICML 2025 (arXiv:2412.06329); Wang & Du, **Equilibrium Matching**, arXiv:2510.02300, 2025.
+
+**The speech example**
+
+- Ao et al., **SpeechT5: Unified-Modal Encoder-Decoder Pre-Training for Spoken Language Processing**, ACL 2022 (arXiv:2110.07205). The text-to-speech model trained by regression.
+- Chen et al., **F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching**, ACL 2025 (arXiv:2410.06885). The text-to-speech model that samples. Used again in weeks 7 and 8.
+- Zen, Tokuda & Black, **Statistical Parametric Speech Synthesis**, Speech Communication 51(11):1039–1064, 2009. Over-smoothing was already named as a problem in the era of statistical parametric synthesis.

@@ -7,7 +7,7 @@
 <div class="cm-grid">
 <div class="cm-col">
 <div class="cm-part">Part I — Foundations of Generative Modeling</div>
-<div class="cm-wk cm-soon"><span class="cm-n">W1</span><span class="cm-t">The failure of averaging</span></div>
+<a class="cm-wk" href="weeks/w01.html"><span class="cm-n">W1</span><span class="cm-t">The failure of averaging</span></a>
 <div class="cm-wk cm-soon"><span class="cm-n">W2</span><span class="cm-t">Platform lab</span></div>
 <div class="cm-wk cm-soon"><span class="cm-n">W3</span><span class="cm-t">VAE &amp; ACT</span></div>
 <div class="cm-wk cm-soon"><span class="cm-n">W4</span><span class="cm-t">Tokens &amp; autoregression</span></div>

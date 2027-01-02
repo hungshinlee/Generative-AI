@@ -1,0 +1,37 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# W1 Demo 3: one fork, fifty draws, one stopwatch.
+# Change the demo here, not in the code.
+
+[scene]
+menagerie = ""                # the folder mujoco_menagerie; leave empty to search (see README: "The robot model")
+
+[train]
+threads = 2                   # PyTorch CPU threads; the numbers were recorded with 2
+demos = 200                   # episodes of the scripted expert
+steps_regression = 10000
+steps_sampler = 30000
+seed_regression = 0
+seed_sampler = 2
+
+[sampler]
+n_steps = 8                   # steps from noise to a chunk (one network call each)
+
+[draws]
+n_before = 200                # `rehearse`: this many draws at the fork, for the stored count
+seed_before = 99
+n_live = 50                   # `show`: this many draws per key press
+seed_live = 11                # the first fifty always start from this seed; "n" goes on from there
+warm_up = 20                  # untimed calls before the timed ones
+
+[timing]
+calls_regression = 300        # `rehearse` also times longer runs than the live fifty
+calls_sampler = 200
+
+[live]
+pause_s = 0.06                # pause after each chunk is drawn, so the two bundles can be watched as they grow
+
+[window]
+backend = ""                  # leave empty for matplotlib's own choice; or name one, e.g. "TkAgg" or "QtAgg"
+width_in = 12.8
+height_in = 7.6
+font = 17

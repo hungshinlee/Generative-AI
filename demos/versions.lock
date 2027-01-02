@@ -1,0 +1,6 @@
+# 由 demos/setup.sh 產生。要換版本就改 setup.sh 開頭的數字再重跑。
+PYTHON=3.12.14
+TORCH=2.16.0
+NUMPY=2.5.5
+MATPLOTLIB=3.10.9
+MUJOCO=4.2.0

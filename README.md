@@ -32,7 +32,7 @@ The course is built around one question: **why is a modern robot policy — or a
 
 ## What is published
 
-The site has its skeleton — home, syllabus, resources — and **no week is open yet**. Week pages open one at a time once each week's English version is ready; until a week opens, its page does not exist in this repository at all.
+Week 1 is open: its page, slides, a reading guide in English and in Chinese, and the two classroom demos under `demos/`. The other thirteen weeks are not open yet. Week pages open one at a time once each week's English version is ready; until a week opens, its page does not exist in this repository at all.
 
 ## Repository layout
 

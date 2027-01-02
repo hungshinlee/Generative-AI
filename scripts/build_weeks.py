@@ -31,6 +31,15 @@ SRC = os.path.expanduser(os.environ.get("COURSE_OUTLINE", ""))
 WEEKS_DIR = os.path.join(ROOT, "weeks")
 INC_DIR = os.path.join(ROOT, "_includes")
 
+# 每週的導讀（2027-01-02 從 Predictive-AI 的 build_weeks.py 照抄，再加英文那一份——這門課是全英語授課，導讀中文、英文
+# 各一份）：內容由 private repo 的 bin/publish_guides.py 照 sites.json 的 `public_guides` 名單過濾後寫到這裡
+# （wNN.md 是中文、wNN.en.md 是英文）——檔案在就是已公開。有檔、而且那一週已開放，就各產生一頁
+# （guides/wNN.qmd、guides/wNN-en.qmd），並在那一週的頁面、「Slides for this week」的下面各放一個連結。
+GUIDE_DIR = os.path.join(INC_DIR, "guides")
+GUIDE_BANNER = ("<!-- 此檔由 scripts/build_weeks.py 自動產生，請勿直接編輯；內容在 _includes/guides/，"
+                "那是 private repo 的 guides/ 過濾後的產物。 -->")
+GUIDE_TITLE_RE = re.compile(r"^<!--\s*title:\s*(.+?)\s*-->$")
+
 BANNER = ("<!-- 此檔由 scripts/build_weeks.py 從課程大綱過濾產生，請勿直接編輯。"
           "大綱正本在 private repo（$COURSE_OUTLINE），改完請重跑腳本。 -->")
 
@@ -82,7 +91,7 @@ SOUND = (12,)       # 語音週只有 W12（大綱 v1.3，2026-12-26 晚；v1.2 
 # （含查證註記、使用者的決定），所以未開放的週次一個字都不寫出去（2026-12-23）。
 # 首頁的 Weekly Schedule、Course Map 與 Reading table 對未開放的週次只顯示標題、不給連結。
 # **要開放某一週：把週次加進來，並在 _quarto.yml 的 render 清單與 sidebar 各加一行。**
-PUBLISHED_WEEKS = set()
+PUBLISHED_WEEKS = {1}
 
 # syllabus.qmd 與 resources.qmd 引用的英文片段（手寫，依 `<!-- file: X -->` 切段）
 SITE_EN = os.path.join(ROOT, "docs", "site-en.md")
@@ -184,6 +193,54 @@ def format_demos_table(lines, where):
 
 def yaml_escape(s):
     return s.replace('"', '\\"')
+
+
+def guide_title(n, lang="zh"):
+    """那一週導讀的標題（_includes/guides/wNN.md 或 wNN.en.md 的第一行）；沒有導讀、或那一週還沒開放就回 None。"""
+    path = os.path.join(GUIDE_DIR, ("w%02d.md" if lang == "zh" else "w%02d.en.md") % n)
+    if n not in PUBLISHED_WEEKS or not os.path.isfile(path):
+        return None
+    with io.open(path, encoding="utf-8") as f:
+        m = GUIDE_TITLE_RE.match(f.readline().strip())
+    if not m:
+        sys.exit("%s 第一行要是 <!-- title: … -->（由 private repo 的 bin/publish_guides.py 產生）" % path)
+    return m.group(1)
+
+
+def build_guide(n, title, en_title, lang="zh", other=False):
+    """導讀自己一頁（中文 guides/wNN.qmd、英文 guides/wNN-en.qmd）：標題、回投影片與那一週的連結，內容用 include 帶進來。
+
+    body-classes 給 styles.scss 框範圍（表格在手機上不橫捲、圖置中）。other：另一種語言的那一份也在，就多一個連結過去。
+    """
+    if lang == "zh":
+        page, inc = "w%02d.qmd" % n, "w%02d.md" % n
+        head = 'title: "W%d｜中文導讀：%s"' % (n, yaml_escape(title))
+        nav = "[**▶ Slides for this week**](../slides/w%02d.qmd) · [**W%d 的網頁**](../weeks/w%02d.qmd)" % (n, n, n)
+        if other:
+            nav += " · [**Reading guide (English)**](w%02d-en.qmd)" % n
+    else:
+        page, inc = "w%02d-en.qmd" % n, "w%02d.en.md" % n
+        head = 'title: "W%d｜Reading guide: %s"' % (n, yaml_escape(title))
+        nav = "[**▶ Slides for this week**](../slides/w%02d.qmd) · [**Week %d page**](../weeks/w%02d.qmd)" % (n, n, n)
+        if other:
+            nav += " · [**中文導讀**](w%02d.qmd)" % n
+    return write(os.path.join(ROOT, "guides", page), "\n".join([
+        "---",
+        head,
+        'subtitle: "%s"' % yaml_escape(en_title),
+        "toc-depth: 2",
+        "body-classes: guide",
+        "---",
+        "",
+        GUIDE_BANNER,
+        "",
+        "::: {.callout-note appearance=\"minimal\"}",
+        nav,
+        ":::",
+        "",
+        "{{< include ../_includes/guides/%s >}}" % inc,
+        "",
+    ]))
 
 
 def slice_section(lines, start_idx):
@@ -456,9 +513,15 @@ def main():
         ]
         if slides_for(wnum):
             fm += ["::: {.callout-note appearance=\"minimal\"}",
-                   "[**▶ Slides for this week**](../slides/w%02d.qmd)" % wnum,
-                   ":::",
-                   ""]
+                   "[**▶ Slides for this week**](../slides/w%02d.qmd)" % wnum]
+            g_en, g_zh = guide_title(wnum, "en"), guide_title(wnum, "zh")
+            if g_en:                       # 授課語言是英文，英文那一份排前面
+                fm += ["", "[**▶ Reading guide (English)**](../guides/w%02d-en.qmd)" % wnum]
+                written.append(build_guide(wnum, g_en, en_title, "en", other=bool(g_zh)))
+            if g_zh:
+                fm += ["", "[**▶ 中文導讀**](../guides/w%02d.qmd)" % wnum]
+                written.append(build_guide(wnum, g_zh, en_title, "zh", other=bool(g_en)))
+            fm += [":::", ""]
         _ = (prev_link, next_link)  # page-navigation 由 Quarto 依 sidebar 順序處理
         out = "\n".join(fm + body) + "\n"
         if wnum in PUBLISHED_WEEKS:

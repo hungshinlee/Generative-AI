@@ -2,7 +2,7 @@
 
 | Week | Topic | Part | Slides |
 |:---|:--------------------------|:----------|:-----|
-| **W1** | Why Robots Need Generative Models: Multimodal Data, the Failure of Averaging, and the Anatomy of a Generation Problem<br>[為什麼機器人需要生成模型：多峰分布、平均的失敗與生成問題的解剖]{.wk-zh} | Foundations of Generative Modeling | — |
+| **W1** | [Why Robots Need Generative Models: Multimodal Data, the Failure of Averaging, and the Anatomy of a Generation Problem](weeks/w01.qmd)<br>[為什麼機器人需要生成模型：多峰分布、平均的失敗與生成問題的解剖]{.wk-zh} | Foundations of Generative Modeling | [▶ Open](slides/w01.qmd){.nowrap} |
 | **W2** | Platform Lab: Recording Your First Demonstrations in Simulation and Closing the Loop with a Regression Policy<br>[平台上手 lab：在模擬裡錄下第一批示範，把回歸 policy 放進閉迴路]{.wk-zh} | Foundations of Generative Modeling | — |
 | **W3** | Latent Variables and the VAE: From the ELBO to ACT<br>[Likelihood、latent variable 與 VAE：從 ELBO 到 ACT]{.wk-zh} | Foundations of Generative Modeling | — |
 | **W4** | Autoregressive Generation and Tokenization: Turning a Continuous World into Tokens<br>[Autoregressive 生成與 tokenization：把連續的世界變成 token]{.wk-zh} | Foundations of Generative Modeling | — |

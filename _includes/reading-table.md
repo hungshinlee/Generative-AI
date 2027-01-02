@@ -4,7 +4,7 @@
 
 | Week | Topic | Paper |
 |:----|:---------------|:-------------------------------------------------|
-| W1 | The failure of averaging | Pan et al., **Much Ado About Noising: Dispelling the Myths of Generative Robotic Control**, ICLR 2026 (arXiv:2512.01809) — argues that coping with multimodal data is *not* what makes generative policies work; practice for the five questions |
+| [W1](weeks/w01.qmd) | The failure of averaging | Pan et al., **Much Ado About Noising: Dispelling the Myths of Generative Robotic Control**, ICLR 2026 (arXiv:2512.01809) — argues that coping with multimodal data is *not* what makes generative policies work; practice for the five questions |
 | W2 | Platform lab | Florence et al., **Implicit Behavioral Cloning**, CoRL 2021 (arXiv:2109.00137) — read the motivation: the claim that plain regression cannot represent multimodal behaviour, which the lab lets you check on demonstrations you record yourself |
 | W3 | VAE and ACT | Zhao et al., **Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware** (ACT), RSS 2023 (arXiv:2304.13705) — read the architecture figure and the ablations |
 | W4 | Tokens and autoregression | Pertsch et al., **FAST: Efficient Action Tokenization for Vision-Language-Action Models**, arXiv:2501.09747, 2025 — start with why binning each dimension separately does badly on high-frequency actions |

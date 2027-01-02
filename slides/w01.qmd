@@ -182,7 +182,7 @@ Bold letters are vectors. Nothing to memorise now: each symbol is introduced aga
 :::
 
 ::: {.footer}
-Demo 1 · a forked road in two dimensions · PyTorch on the CPU
+Demo 1 · demos/w01_d1_forked_road · PyTorch on the CPU
 :::
 
 ## Demo 1: how it runs

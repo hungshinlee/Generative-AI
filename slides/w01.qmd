@@ -495,7 +495,7 @@ Advanced · full references on the Sources slides
 :::
 
 ::: {.footer}
-Demo 3 · simulated SO-101 · MuJoCo and PyTorch on the CPU
+Demo 3 · demos/w01_d3_fifty_draws · simulated SO-101 · MuJoCo and PyTorch, CPU
 :::
 
 ## Demo 3: how it runs
